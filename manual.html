@@ -8,9 +8,9 @@
 <style>
   :root {
     color-scheme: light;
-    --ink: #172649; --blue: #354fc1; --soft: #53627e; --line: #c8d4ee;
-    --tint: #eff3ff; --warn: #9e311c; --success: #09695e;
-    color: var(--ink); background: #edf2fc;
+    --ink: #162a39; --blue: #15536d; --soft: #50626c; --line: #c7d4d4;
+    --tint: #e8f0ef; --warn: #9e311c; --success: #09695e;
+    color: var(--ink); background: #f2f5f2;
     font: 18px/1.55 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
   }
   * { box-sizing: border-box; }
@@ -21,7 +21,7 @@
   button { color: var(--blue); border: 1px solid var(--line); background: white; cursor: pointer; font-weight: 600; }
   button:hover { background: var(--tint); }
   button.primary { color: #fff; border-color: var(--blue); background: var(--blue); }
-  button.primary:hover { background: #233d9e; }
+  button.primary:hover { background: #163e52; }
   button:focus-visible, input:focus-visible { outline: 3px solid #6983eb; outline-offset: 3px; }
   input { color: var(--ink); width: 100%; min-width: 0; border: 1px solid #98a9c7; background: white; font-weight: 400; }
   input[aria-invalid="true"] { border-color: var(--warn); }
@@ -32,7 +32,7 @@
   header button { font-size: 16px; border: 0; background: none; padding-inline: 10px; }
   header button:hover { background: white; }
   .brand { font-size: 21px; font-weight: bold; }
-  .brand svg { background: var(--blue); border-radius: 11px; padding: 6px; }
+  .brand svg { background: var(--blue); border-radius: 6px; padding: 6px; }
   .brand span { font-size: 16px; font-weight: 500; color: var(--soft); }
   h1, h2 { text-wrap: balance; line-height: 1.35; }
   h1 { font-size: clamp(29px, 3.5vw, 46px); }
@@ -40,14 +40,14 @@
   h2:focus { outline: none; }
   .intro { margin: .5rem 0 1.5rem; }
   .intro, .guide, .stage { color: var(--soft); }
-  .sheet { background: white; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 44% 56%; }
+  .sheet { background: white; border-radius: 6px; overflow: hidden; display: grid; grid-template-columns: 44% 56%; }
   .record, .task { padding: clamp(24px, 3vw, 46px); overflow-wrap: anywhere; }
-  .record { background: #1a2e65; color: white; }
+  .record { background: #172f40; color: white; }
   .record h2 { font-size: 19px; color: #ffda8c; }
   .record ol { list-style: none; padding: 0; }
-  .record li { padding: 1rem 0; display: grid; gap: 4px; border-bottom: 1px solid #4c6097; }
+  .record li { padding: 1rem 0; display: grid; gap: 4px; border-bottom: 1px solid #4a6972; }
   .record li:last-child { border-bottom: none; padding-bottom: 0; }
-  .record span { color: #bfcef5; font-size: 16px; }
+  .record span { color: #ccdee1; font-size: 16px; }
   .record p { font-size: 20px; }
   .record code { color: white; font-weight: 500; white-space: pre-wrap; }
   .record .reply { color: #ffda8c; }
@@ -110,10 +110,10 @@
 <body>
 <header>
   <div class="brand">
-    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-      <path fill="#ffda8c" d="M18 1c2 13 4 16 17 18-13 2-15 5-17 19C16 24 14 21 1 19 14 17 16 14 18 1Z"/>
-      <path fill="#fff" d="M33 0c1 6 2 7 7 8-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-8Z"/>
-    </svg>
+    <svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#ffd291" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M4 32h32M7 32V21a13 13 0 1 1 26 0v11M7 22h26M13 22c0-6 2-11 7-14M16 32v-5h8v5"/>
+  <path d="m26 14 9-9m-2-2 4 4" stroke="#fff"/>
+</svg>
     星桥 <span>第 4 课　教学模拟</span>
   </div>
   <div>

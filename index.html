@@ -5,48 +5,121 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>星桥 · 学生手册</title>
 <style>
-*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:275px minmax(0,1fr);background:#fff;
-color:#19294b;font:17px/1.85 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
-aside{position:sticky;top:0;height:100vh;overflow:auto;background:#f1f5ff}
-.brand{background:#17294c url('media/sky.jpg') center/cover;color:white;padding:18px 25px;
-display:block;min-height:145px;font-size:23px;font-weight:bold;line-height:1.4;text-decoration:none}
-.brand small{font-size:16px;display:block;margin-top:6px}
-nav{padding:15px 18px}nav a{display:block;padding:5px 12px;text-decoration:none;color:#34456a;font-size:16px}
-nav a[aria-current],nav a:hover{background:#dfe7fc;color:#1739aa;border-radius:7px}
-nav a[aria-current]{font-weight:bold}.quick{margin-top:18px;border-top:1px solid #d4def0;padding-top:14px}
-.quick a{font-size:15px;color:#213ea7}
-main{margin:0 auto;width:100%;max-width:1060px;padding:48px clamp(24px,5.8vw,86px) 80px;overflow-wrap:anywhere}
-h1,h2,h3{line-height:1.4;text-wrap:balance}h1{font-size:clamp(28px,3.1vw,42px);margin:0 0 1em;letter-spacing:-.02em}
-h2{font-size:25px;margin:1.9em 0 .6em}h3{font-size:20px;margin-top:1.7em}a{color:#2549bc;text-underline-offset:4px}
-a:focus-visible,button:focus-visible{outline:3px solid #ec9a2d;outline-offset:2px}
-li{margin:.5em 0}ul,ol{padding-left:1.55em}blockquote{margin:1.3em 0;border-left:4px solid #4661c9;
-background:#f2f6ff;padding:1px 22px}pre,code{font-family:Consolas,Menlo,monospace;font-size:.94em}
-code{background:#eef2fc;padding:2px 4px;border-radius:4px}pre{background:#16264a;color:#f4f8ff;
-padding:17px 20px;line-height:1.65;overflow:auto;border-radius:10px}pre code{background:none;padding:0}
-button{font:inherit;cursor:pointer;border:none;background:#e8effd;color:#183999;padding:5px 14px;border-radius:6px}
-.copy{float:right;font-size:13px;margin:0 0 8px 14px}.wide{overflow:auto}table{border-collapse:collapse;width:100%;
-font-size:.96em;line-height:1.65;text-align:left}th,td{padding:11px 14px;vertical-align:top;border-bottom:1px solid #dbe2f1}
-th{background:#eaf0ff}td:first-child{min-width:7em}th{text-align:left!important}img{max-width:100%;height:auto}
-footer{margin-top:52px;border-top:1px solid #dbe2f1;padding:18px 0;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
-font-size:15px}.head{display:none}[hidden]{display:none!important}
-@media(max-width:820px){body{display:block;font-size:16px}aside{position:static;height:auto}nav{display:none}
-aside.open nav{display:block}.brand{min-height:auto;padding:14px 20px;font-size:19px}.brand small{display:inline;margin-left:9px}
-.head{display:block;float:right;margin:10px 16px}main{padding:30px 18px}table{min-width:530px}pre{font-size:14px}
-h2{font-size:22px}footer{margin:28px 0}}
-@media print{body{display:block;color:#111;font:11pt/1.5 sans-serif}aside,button,footer{display:none}main{max-width:none;padding:0}
-pre,code{color:#111;background:#eee;white-space:pre-wrap;word-break:break-all}tr,blockquote,pre{break-inside:avoid}h1,h2,h3{break-after:avoid}
-a{color:#172649}.wide{overflow:visible}table{min-width:0;font-size:10pt}}
+:root{--ink:#162a39;--note:#50626c;--action:#15536d;--line:#d7deda;--paper:#fcfcf9;--wash:#eaf0ee}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;display:grid;grid-template-columns:266px minmax(0,1fr);background:var(--paper);
+  color:var(--ink);font:17px/1.8 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  caret-color:var(--action);scrollbar-color:#9cb2b0 transparent}
+::selection{color:var(--ink);background:#ffdd9d}
+aside{position:sticky;top:0;height:100dvh;overflow:auto;background:#f2f5f2;border-right:1px solid var(--line)}
+a{color:var(--action);text-underline-offset:.24em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px;color:#163e52}
+.brand{display:flex;gap:12px;align-items:baseline;color:white;text-decoration:none;font-weight:650;
+  font-size:23px;padding:22px;background:#162b47 url('media/sky.jpg') 62% 66% / cover;min-height:126px}
+.brand:hover{color:white}
+.brand small{font-weight:500;font-size:15px}
+nav{padding:14px 18px 28px;line-height:1.5;font-size:16px}
+nav a{display:block;text-decoration:none;color:#344e59;padding:7px 12px;border-radius:4px;margin:1px 0}
+nav a:hover{background:#e6ece9}
+nav a[aria-current]{font-weight:650;color:#13394a;background:#dae8e6}
+nav hr,.quick{border:none;border-top:1px solid var(--line);margin:10px 12px}
+.quick{margin:12px 0 0;padding-top:8px;font-size:15px}
+.quick a{color:var(--action)}
+button{font:inherit;border:none;cursor:pointer}
+.head{display:none}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b45d16;outline-offset:3px}
+main{min-width:0;padding:46px 5vw 78px;width:100%;max-width:1070px;margin:0 auto}
+article{outline:none;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:pretty}
+h1{font-size:35px;letter-spacing:-.02em;margin:0 0 .6em}
+h2{font-size:24px;margin:1.8em 0 .55em}
+h3{font-size:19px;margin:1.65em 0 .5em}
+p{margin:1em 0}
+ul,ol{padding-left:1.5em}
+li{margin:.53em 0}
+blockquote{margin:1.5em 0;padding:1px 20px;border-left:3px solid #659095;background:#eff4f1}
+code,pre{font:.94em/1.6 "Cascadia Mono",Menlo,Consolas,monospace}
+code{color:#1a4058;background:#e9f0ef;padding:2px 4px;border-radius:3px}
+pre{background:#172f40;color:white;padding:15px 18px;border-radius:5px;overflow:auto}
+pre code{font:inherit;color:inherit;background:none;padding:0}
+.copy{position:sticky;right:0;float:right;font-size:14px;margin:-3px -4px 5px 12px;background:#253f52;
+  border:1px solid #69808f;border-radius:4px;padding:3px 12px;color:white}
+.copy:hover{background:white;color:var(--action)}
+.wide{overflow:auto;margin:1.2em 0}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.67;text-align:left}
+th,td{padding:12px 13px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{text-align:left!important;background:var(--wash);font-size:15px;font-weight:600}
+td:first-child{min-width:7em}
+#p0 td:first-child{font-weight:600;min-width:10em}
+#p0 .wide{margin:26px 0}
+#p0>p:has(.begin)>strong{display:block;margin-bottom:13px}
+#p0 .begin{color:var(--paper);background:var(--action);padding:6px 12px;text-decoration:none;border-radius:4px;display:inline-block}
+#p0 .begin:hover{background:#13394a}
+#p0>p:first-of-type{font-size:19px;color:var(--note);line-height:1.75;margin:0 0 1.3em}
+#p12 td:first-child{min-width:4.5em}
+img{max-width:100%;height:auto}
+details{border-block:1px solid var(--line);margin-top:2em}
+summary{padding:13px 0;font-weight:600;color:var(--action);cursor:pointer}
+summary:hover{text-decoration:underline;text-underline-offset:.25em}
+details h3{margin-top:.8em}
+footer{margin-top:42px;border-top:1px solid var(--line);padding:18px 0;display:flex;gap:16px;justify-content:space-between;
+  flex-wrap:wrap;font-size:15px}
+footer a{text-decoration:none}
+footer a:last-child{font-weight:600}
+@media(max-width:820px){
+  body{display:block;font-size:16px}
+  aside{position:sticky;top:0;height:auto;max-height:100dvh;z-index:5;border:0;border-bottom:1px solid var(--line)}
+  nav{display:none}
+  aside.open nav{display:block}
+  .brand{min-height:auto;padding:13px 18px;font-size:19px;background-color:#132a40;background-position:50% 23%}
+  .head{position:absolute;display:flex;align-items:center;gap:8px;right:12px;top:7px;height:46px;padding:5px 9px;
+    border-radius:4px;background:var(--paper);color:var(--action);font-size:15px;font-weight:600}
+  main{padding:28px 5% 60px}
+  h1{font-size:27px}
+  h2{font-size:22px}
+  h3{font-size:18px}
+  pre{font-size:14px;padding:13px 14px}
+  .copy{font-size:13px}
+  footer{margin-top:32px}
+  #p0>p:first-of-type{font-size:17px}
+}
+@media(max-width:650px){
+  table{min-width:510px}
+  #p0 table{display:block;min-width:0}
+  #p0 thead{display:none}
+  #p0 tbody,#p0 tr,#p0 td{display:block}
+  #p0 tr{padding:13px 0;border-top:1px solid var(--line)}
+  #p0 td{padding:1px 0;border:none;min-width:0}
+  #p0 td:first-child a{font-size:17px}
+  #p0 td:last-child{color:var(--note);font-size:15px}
+  #p0 .wide{margin:20px 0 0}
+}
+@media print{
+  body{display:block;background:white;color:#111;font:11pt/1.5 sans-serif}
+  aside,button,footer{display:none}
+  main{max-width:none;padding:0}
+  pre,code{color:#111;background:#eee;white-space:pre-wrap;word-break:break-all}
+  tr,blockquote,pre{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  a{color:#172649}
+  .wide{overflow:visible}
+  table{min-width:0;font-size:10pt}
+}
 </style>
 </head>
 <body>
 <aside>
-<button class="head" aria-expanded="false">目录</button>
+<button class="head" aria-expanded="false" aria-controls="contents">
+  <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h16M2 10h16M2 15h16"/></svg>
+  目录
+</button>
 <a class="brand" href="#p0">星桥 <small>学生手册</small></a>
-<nav aria-label="内容目录"><a href="#p0">学习路线</a><a href="#p1">环境自检</a><a href="#p2">01　第一条消息</a><a href="#p3">02　谁被提及了</a><a href="#p4">03　同桌收不到</a><a href="#p5">04　谁查了活动表</a><a href="#p6">05　换一个人启动</a><a href="#p7">和 AI 结对</a><a href="#p8">两人联机</a><a href="#p9">接口文档</a><a href="#p10">提交与互评</a><a href="#p11">开源实验</a><a href="#p12">Git 速查</a><div class="quick"><a href="manual.html" target="_blank" rel="noopener">手工查表 ↗</a><a href="media/sky.jpg" target="_blank" rel="noopener">发图素材 ↗</a></div></nav>
+<nav id="contents" aria-label="内容目录"><a href="#p0">学习路线</a><a href="#p1">环境自检</a><hr><a href="#p2">01　第一条消息</a><a href="#p3">02　谁被提及了</a><a href="#p4">03　同桌收不到</a><a href="#p5">04　谁查了活动表</a><a href="#p6">05　换一个人启动</a><hr><a href="#p7">和 AI 结对</a><a href="#p8">两人联机</a><a href="#p9">接口文档</a><a href="#p10">提交与互评</a><a href="#p11">开源实验</a><a href="#p12">Git 速查</a><div class="quick"><a href="manual.html" target="_blank" rel="noopener">手工查表</a><a href="media/sky.jpg" target="_blank" rel="noopener">发图素材</a></div></nav>
 </aside>
-<main><article id="p0"><h1>AI 原生软件开发实践</h1>
-<p>五节直播课里，你会把一个只有输入框的页面改成能和同学联机、能向机器人提问的作品。你决定它长什么样、面向谁、用哪些语言和框架。先给它起个名字，最后请一位没写过你代码的同学把它启动起来。</p>
-<p><strong>先打开<a href="#p1">课前自检</a>。</strong> 这里是 <code>student</code>，手册、接口和工具都在这里。你的作品单独放在旁边的 <code>my-chat</code>。第一次从<a href="https://github.com/X-Immortal/starbridge-starter" rel="noopener" target="_blank">作品起点</a>克隆或从本包离线复制。之后每节都打开自己的同一份作品，按<a href="#p12">Git 速查</a>保存验证过的版本。</p>
+<main><article hidden tabindex="-1" id="p0"><h1>AI 原生软件开发实践</h1>
+<p>给聊天室取个名字。第一课，用两个标签页互发一句话。第五课，把自己的代码交给一位同学，看他能不能把你的作品跑起来。</p>
+<p><strong><a class="begin" href="#p1">课前自检</a></strong>　第一次从<a href="https://github.com/X-Immortal/starbridge-starter" rel="noopener" target="_blank">作品起点</a>克隆，也可以用本包离线创建。材料放 <code>student</code>，作品放旁边的 <code>my-chat</code>。每课在自己的作品里继续，按<a href="#p12">Git 速查</a>保存版本。</p>
 <div class="wide"><table>
 <thead>
 <tr>
@@ -91,7 +164,7 @@ a{color:#172649}.wide{overflow:visible}table{min-width:0;font-size:10pt}}
 <li>每次只向 AI 提供虚构昵称和虚构活动。不要发送密钥、真实姓名、入场码、浏览器凭证或点名册。遇到“已完成”，先让另一端验证。</li>
 </ul>
 <footer><a href="README.md">查看 Markdown 原文</a><a href="#p1">下一页　环境自检</a></footer></article>
-<article id="p1"><h1>课前自检</h1>
+<article hidden tabindex="-1" id="p1"><h1>课前自检</h1>
 <p>预留 15 分钟。需要一台能编辑文件、能用浏览器的电脑。自检时先关掉以前启动的练习进程。默认用 Windows 11 的 PowerShell 或 macOS 的“终端”。下面的 <code>$HOME</code> 表示当前用户目录。</p>
 <h2>先确认能用哪些工具</h2>
 <div class="wide"><table>
@@ -212,8 +285,8 @@ node selfcheck.mjs
 </table></div>
 <p><strong>进群报到</strong>　只发“系统 / Node 版本 / Git 是否可用 / 页面能否打开 / 想结对的角色”。有报错时摘出第一行，遮住用户名和路径中的个人信息。</p>
 <footer><a href="guides/setup.md">查看 Markdown 原文</a><a href="#p2">下一页　01　第一条消息</a></footer></article>
-<article id="p2"><h1>第 1 课　第一条消息能到哪里</h1>
-<p><strong>起点</strong>　<a href="#p1">自检</a>后打开自己的 <code>my-chat</code>。已有网页也可以沿用。终端执行 <code>node start.mjs</code>，同一浏览器开两个 <a href="http://127.0.0.1:4173/" rel="noopener" target="_blank">普通标签页</a>，暂时把它们叫甲、乙。</p>
+<article hidden tabindex="-1" id="p2"><h1>第 1 课　第一条消息能到哪里</h1>
+<p><strong>起点</strong>　<a href="#p1">自检</a>后打开自己的 <code>my-chat</code>。已有网页也可以沿用。网页服务还在运行就沿用终端里的地址。已停服才执行 <code>node start.mjs</code>。在同一浏览器开两个 <a href="http://127.0.0.1:4173/" rel="noopener" target="_blank">普通标签页</a>，暂时把它们叫甲、乙。</p>
 <h2>先发出一条</h2>
 <ol>
 <li>在问答窗口和能操作项目的 Coding Agent 中分别输入下面的同一需求。对照谁给建议、谁读了哪个文件、谁运行了什么命令。准许写入前看清工作目录。第一次生成超过 3 分钟，就让同伴读需求，自己按提示分拆。</li>
@@ -235,8 +308,16 @@ node selfcheck.mjs
 <p><strong>自测与保留</strong>　按 Ctrl+C 停服，重新启动再开两页。能双向发、能指出边界、能说明“关掉的页面不保存对话，源码仍在目录”，就把 <code>my-chat</code> 留给下一节。在 <code>README.md</code> 写下你实际用过的启动命令和地址。按<a href="#p12">Git 速查第一节</a>逐步确认目录、查看差异、暂存并提交。把 <code>git log -1 --oneline</code> 读给同伴听。没有 Git 就保存本课源码 ZIP，下节开场补做。</p>
 <p><strong>接续</strong>　若没能发出消息，请老师单发 <code>01-rescue.zip</code>。按 Ctrl+C 停下自己的网页，在新目录解压参考版，用 <code>node start.mjs</code> 体验双页收发。对照自己的表单、发送事件、显示函数，只迁回缺少的部分。若使用表单的 <code>onsubmit</code>，核对按钮是 <code>type="submit"</code> 并阻止默认刷新。先停参考版，再重启自己的作品。分别点按钮、按回车，检查两种方式各只发一条。</p>
 <p><strong>挑战</strong>　再开一个同源页面，故意让通道名不同。设计一次实验，分清“地址不同”和“通道不同”两种失败。</p>
-<footer><a href="lessons/01.md">查看 Markdown 原文</a><a href="#p3">下一页　02　谁被提及了</a></footer></article>
-<article id="p3"><h1>第 2 课　谁被提及了</h1>
+<details class="exercise"><summary>查看起点说明</summary><h3>我的聊天室</h3>
+<p>给作品起个名字，把这里改成同伴拿到源码后能照做的说明。网页在 <code>public/index.html</code>，发送按钮还没有接上。</p>
+<ol>
+<li>在有 <code>start.mjs</code> 的目录用 Node.js 24 执行 <code>node start.mjs</code>。</li>
+<li>用同一个浏览器打开终端输出的地址两次。默认地址为 http://127.0.0.1:4173/ 。端口被占用时改用 <code>node start.mjs 0</code>，两页用同一个新地址。</li>
+<li>第一课让两页各发一句，请另一页读出内容。用 Ctrl+C 停止服务，补上重启后还剩什么、你亲手改过什么。</li>
+</ol>
+<p><a href="https://github.com/X-Immortal/starbridge-lab" rel="noopener" target="_blank">课堂手册和本机实验服务</a>里有五节任务和离线材料。首次克隆只取一次，之后持续修改自己的项目。通过 <code>git clone --origin course</code> 取得的同学可按<a href="https://github.com/X-Immortal/starbridge-lab/blob/main/guides/git.md" rel="noopener" target="_blank">分课练习</a>查看 <code>lesson-01</code> 至 <code>lesson-05</code>。</p>
+</details><footer><a href="lessons/01.md">查看 Markdown 原文</a><a href="#p3">下一页　02　谁被提及了</a></footer></article>
+<article hidden tabindex="-1" id="p3"><h1>第 2 课　谁被提及了</h1>
 <p><strong>起点</strong>　继续在自己的 <code>my-chat</code> 工作。按 README 重启网页，用两个普通标签页互答。请同伴选一个数字，确认两边各收到一次。另开一个终端，仍在作品根目录，专门用来查版本。</p>
 <h2>从上次能运行的提交开始</h2>
 <pre><code class="language-sh">git rev-parse --show-toplevel
@@ -271,9 +352,16 @@ git diff --cached
 <p><strong>下课凭证</strong>　给同伴展示一项新交互和旧功能，留下可运行提交号、提及反例、发送与接收的位置。下一课先试同一条消息能否到达另一台电脑。</p>
 <p><strong>接续与挑战</strong>　还没提取收发就先圈出原页面的两个位置。需要参考时请老师单发 <code>02-rescue.zip</code>，在旁边解压，运行 <code>node start.mjs 0</code> 和 <code>node --test</code>。用终端给出的地址验证，再回自己的作品补缺的部分。课后试试引用的原文消失时该怎样提示。</p>
 <p><strong>选做</strong>　按<a href="#p12">Git 速查</a>领取第二课练习，在 <code>my-chat</code> 运行 <code>node exercises/02/check.mjs</code>。先看两条误判，修正后再补一个能识别旧写法的例子。回到自己的页面重试。</p>
-<footer><a href="lessons/02.md">查看 Markdown 原文</a><a href="#p4">下一页　03　同桌收不到</a></footer></article>
-<article id="p4"><h1>第 3 课　同桌为什么收不到</h1>
-<p><strong>起点</strong>　在 <code>my-chat</code> 执行 <code>git log -1 --oneline</code> 和 <code>git status --short</code>，核对上节可运行版本和未完成改动。按 README 启动原网页，向同伴指出你要保留的交互、发送和接收位置。两人各用自己的电脑，甲发“能看见吗？”。只有一台电脑就用普通和隐私窗口。谁看见了？消息有没有离开浏览器或自己的服务器？</p>
+<details class="exercise"><summary>展开本课选练</summary><h3>谁会被这条消息提醒</h3>
+<p>同伴发了“@小满月 看过来”。你叫小满，应该收到提醒吗？</p>
+<p>在作品根目录运行，使用 Node.js 24。</p>
+<pre><code class="language-sh">node exercises/02/check.mjs
+</code></pre>
+<p>第一次有两行误判。只改 <a href="exercises/02/check.mjs">check.mjs</a> 顶部的 <code>mention</code>，让半角 <code>@</code> 和昵称合起来正好占一个词才返回 <code>true</code>。用空白分词，试试全角空格。自己再加一个能识破旧写法的例子。</p>
+<p><strong>回到原作</strong>　把同样的判断用在自己的提醒处，把反例留在回归测试里。用两个标签页分别发送“@小满 看过来”和“@小满月 看过来”。确认只有第一句提醒小满，两句都能完整显示。这里的脚本只检查函数。</p>
+</details><footer><a href="lessons/02.md">查看 Markdown 原文</a><a href="#p4">下一页　03　同桌收不到</a></footer></article>
+<article hidden tabindex="-1" id="p4"><h1>第 3 课　同桌为什么收不到</h1>
+<p><strong>起点</strong>　在 <code>my-chat</code> 执行 <code>git log -5 --oneline</code> 和 <code>git status --short</code>，按记下的编号核对上节可运行版本和未完成改动。按 README 启动原网页，向同伴指出你要保留的交互、发送和接收位置。两人各用自己的电脑，甲发“能看见吗？”。只有一台电脑就用普通和隐私窗口。谁看见了？消息有没有离开浏览器或自己的服务器？</p>
 <h2>先证明服务能用</h2>
 <p>先按<a href="#p8">两人联机说明</a>做第一步。观察健康页、联调工具故意发错的 400 和修正后的编号。此时让工具等着，自己的网页还没有接入。把 <a href="#p9">API.md</a> 作为附件加到当前编程对话中，或将原文粘贴进去。Agent 仍只打开自己的项目，真实地址与入场码只在运行时填。</p>
 <blockquote>
@@ -327,9 +415,19 @@ git diff --cached
 </ul>
 <p><strong>挑战</strong>　对照 <a href="https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Overview" rel="noopener" target="_blank">HTTP</a> 和 <a href="https://developer.mozilla.org/zh-CN/docs/Web/API/WebSocket" rel="noopener" target="_blank">WebSocket</a>。两个人都保持沉默一分钟，每秒轮询会发出多少次读取？若改成长连接，你还需要解决哪两个断线问题？</p>
 <p><strong>选做</strong>　按<a href="#p12">Git 速查</a>领取第三课练习。在 <code>my-chat</code> 运行 <code>node exercises/03/check.mjs</code>。题里留了一处待补的判断。读完 7、发出 9，怎样让夹在中间的 8 也能显示？补完后回两页做一次交错发送。</p>
-<footer><a href="lessons/03.md">查看 Markdown 原文</a><a href="#p5">下一页　04　谁查了活动表</a></footer></article>
-<article id="p5"><h1>第 4 课　到底谁查了活动表</h1>
-<p><strong>起点</strong>　在 <code>my-chat</code> 用 <code>git log -1 --oneline</code> 核对第三课的联网提交，用 <code>git status --short</code> 看还改了什么。保留已联机的网页。先双击<a href="manual.html">手工查表练习</a>，你担任程序。处理观星查询，再处理游泳请求。问同伴“哪一行第一次出现了地点？模型发出工具名时，活动表已经读过了吗？”</p>
+<details class="exercise"><summary>展开本课选练</summary><h3>我的消息是第 9 条，第 8 条呢</h3>
+<p>上一次读到 7。同伴发出 8，你发出 9，先看见了自己的发送回执。如果下一次从 9 往后读，还能收到同伴的话吗？</p>
+<p>在作品根目录运行，使用 Node.js 24，无需启动服务器。</p>
+<pre><code class="language-sh">node exercises/03/check.mjs
+</code></pre>
+<ol>
+<li>先找第一次 GET 读到的编号。只改 <a href="exercises/03/check.mjs">check.mjs</a> 顶部的 <code>nextAfter</code>，修正下次读取使用的 <code>after</code>。<code>kind</code> 是练习加的事件标记。<code>receipt</code> 表示发送回执，<code>offline</code> 表示断网，<code>read</code> 表示已经处理完一批读取结果。</li>
+<li>重跑，第一批应有 8 和 9。读完 11 后，迟到的 10 能让游标倒退吗？最后有 101 条新消息，服务只留最近 100 条。请解释这一次为什么补不回 12。</li>
+</ol>
+<p><strong>回到原作</strong>　找到自己更新 <code>after</code> 的地方。用接口文档核对 <code>cursor</code> 和 <code>gap</code>。让同伴在你断线时连发两条，重连后核对编号与顺序，每条只显示一次。这里的脚本只模拟同一次入场内的读写。</p>
+</details><footer><a href="lessons/03.md">查看 Markdown 原文</a><a href="#p5">下一页　04　谁查了活动表</a></footer></article>
+<article hidden tabindex="-1" id="p5"><h1>第 4 课　到底谁查了活动表</h1>
+<p><strong>起点</strong>　在 <code>my-chat</code> 用 <code>git log -5 --oneline</code> 按已记编号核对第三课的联网提交，用 <code>git status --short</code> 看还改了什么。保留已联机的网页。先双击<a href="manual.html">手工查表练习</a>，你担任程序。处理观星查询，再处理游泳请求。问同伴“哪一行第一次出现了地点？模型发出工具名时，活动表已经读过了吗？”</p>
 <h2>让你的程序接手</h2>
 <ol>
 <li>如果还在运行第三课的联调工具、<code>student/lab</code> 或参考服务，分别按 Ctrl+C 停掉它们。使用班级地址的同学只退出房间。<strong>今天要改自己电脑上的服务。</strong> 讲师的班级服务照常运行，它不会读到你改过的角色文件。</li>
@@ -398,14 +496,21 @@ git diff --cached
 <p><strong>你来判断</strong>　把“上周喜欢的活动”“本轮最近三次问答”“重启后保留的开场白”分到长期记忆、上下文和配置中。要让多个客户端按标准发现工具，可再了解 MCP。把反复用到的工作说明写进 <code>SKILL.md</code>，属于可复用的技能。两者都不能替程序授予权限。</p>
 <p><strong>分级提示</strong>　先在健康页确认模式。其次检查半角 @、名字和空格是否在正文最前面。最后看完整的 GET 响应，若已有 <code>trace</code>，只改展示。查不到记录时，在同一台电脑另开一页，接入同一服务，再发同样的文本。</p>
 <p><strong>自测与保存</strong>　再试一次普通互答。保存两轮回答、一次拒绝和改角色前后的脱敏记录。更新 README，写清两个终端的目录、启动命令、网页和接口地址、本机练习码、你的开场白与停止方法。</p>
-<p>回到 <code>my-chat</code>，用 <code>git status --short --untracked-files=all</code> 检查刚复制的目录。确认 <code>lab</code> 只有课程服务和你的修改。按<a href="#p12">Git 速查</a>暂存它、README 和改过的网页文件。手写版示例为 <code>git add -- lab README.md public/index.html</code>。用 <code>git diff --cached --stat</code> 核对服务、活动表和角色文件是否齐全，再看 <code>git diff --cached</code>，排除私人配置和凭据。确认后提交，例如 <code>git commit -m "接入模拟助手并展示查表记录"</code>。记录 <code>git log -1 --oneline</code> 的编号。下次接手人只会拿到这个项目里的文件。</p>
+<p>回到 <code>my-chat</code>，用 <code>git status --short --untracked-files=all</code> 检查刚复制的目录。确认 <code>lab</code> 只有课程服务和你的修改。按<a href="#p12">Git 速查</a>暂存它、README 和改过的网页文件。手写版若也在收发模块补了模式返回值，可用 <code>git add -- lab README.md public/index.html public/transport.mjs</code>。文件名按自己的项目调整。用 <code>git diff --cached --stat</code> 核对服务、活动表和角色文件是否齐全，再看 <code>git diff --cached</code>，排除私人配置和凭据。提交前再看 <code>git status --short</code>。右列还留有本节改动，就逐项核对、补暂存并复读差异。确认后提交，例如 <code>git commit -m "接入模拟助手并展示查表记录"</code>。记录 <code>git log -1 --oneline</code> 的编号。下次接手人只会拿到这个项目里的文件。</p>
 <p><strong>接续</strong>　生成失败时继续手工练习。老师单发的 <code>04-rescue.zip</code> 在另一目录用 <code>node start.mjs</code> 运行。它默认在 8787 同时提供网页和服务，要先停自己的练习服务。到星桥展开记录。角色文件在参考版的 <code>agent/roles.json</code>。停参考版，回到 <code>my-chat/lab/agent/roles.json</code> 迁回角色改动，重启自己的接口，复验通过后再交。</p>
 <p><strong>挑战</strong>　给自己的活动表新增一条虚构活动，改完重启，证明新活动可查。也可按<a href="#p12">Git 速查</a>领取第四课练习，在 <code>my-chat</code> 运行 <code>node exercises/04/check.mjs</code>。先判断哪些请求能查表，再补题里留空的规则，检查错误字段仍被拒绝。</p>
-<footer><a href="lessons/04.md">查看 Markdown 原文</a><a href="#p6">下一页　05　换一个人启动</a></footer></article>
-<article id="p6"><h1>第 5 课　换一个人能启动吗</h1>
+<details class="exercise"><summary>展开本课选练</summary><h3>模型想查，程序准许吗</h3>
+<p>收到“查询观星”的请求就能告诉同伴活动地点吗？在作品根目录运行，使用 Node.js 24。练习只查一份虚构地点表，不需要联网或密钥。</p>
+<pre><code class="language-sh">node exercises/04/check.mjs
+</code></pre>
+<p>起点拒绝所有请求。只改 <a href="exercises/04/check.mjs">check.mjs</a> 里的 <code>allow</code>。工具名必须是 <code>lookup_event</code>。参数对象只能有 <code>event</code> 这一个字段，值必须是表里的活动名。<code>places.has(活动名)</code> 可以检查名单。遇到 <code>null</code>、额外字段、未知活动或其他工具，返回 <code>false</code>。</p>
+<p>重跑，只有观星和观影应出现地点。试着再加一个会被拒绝的请求。这里给你的参数已从 JSON 解码，脚本只会模拟本地查表。</p>
+<p><strong>回到原作</strong>　在自己的模拟房间先问“@小星 查一下观星活动在哪儿？”，等回答后再问“@小星 查一下游泳活动在哪儿？”。对照工具请求和实际执行记录，指出程序在哪一步停下。保留服务原有的请求校验。</p>
+</details><footer><a href="lessons/04.md">查看 Markdown 原文</a><a href="#p6">下一页　05　换一个人启动</a></footer></article>
+<article hidden tabindex="-1" id="p6"><h1>第 5 课　换一个人能启动吗</h1>
 <p><strong>起点</strong>　找一位没写过这份代码的同学交换包。用 <code>git log --oneline</code> 给搭档指出自己的双页、交互、联网和机器人提交。两人都要当接手人。只交换源码包和 README，修订时各自回原来的 <code>my-chat</code>。</p>
 <h2>给接手人留什么</h2>
-<p>README 写清作品名、解决什么问题、系统与版本、从哪个目录执行哪条命令、打开哪个地址、练习配置、怎么停、如何重置和一条预期输出。把自己的个性化改动单独列出来。假设接手人没有你的账号，默认使用模拟模式。</p>
+<p>把每条命令各占一行，或放进反引号，方便同伴复制和检查。README 写清作品名、解决什么问题、系统与版本、从哪个目录执行哪条命令、打开哪个地址、练习配置、怎么停、如何重置和一条预期输出。把自己的个性化改动单独列出来。假设接手人没有你的账号，默认使用模拟模式。</p>
 <blockquote>
 <p>只读 README 和当前 Git 跟踪的文件。把自己当作第一次拿到压缩包的同学。在新目录里按文档逐条执行，记录第一处无法继续的地方、实际输出、预期与最小修法。不要代替我填任何密钥，不要直接改全项目。</p>
 </blockquote>
@@ -429,8 +534,18 @@ git diff --cached
 <p><strong>接续</strong>　接手人没装 Node 时，共用有环境的电脑，仍由对方照文档启动。没有 Git 时按<a href="#p12">Git 速查</a>保留源码并说明缺少的版本记录。生成失败时手改 README。<code>05-rescue.zip</code> 可以用来练讲解与复现，你提交的项目请标明借用的段落和自己实际修改的部分。</p>
 <p><strong>挑战</strong>　按<a href="#p12">Git 速查</a>领取第五课练习，填写你交付时的文件清单。在 <code>my-chat</code> 运行 <code>node exercises/05/check.mjs ../candidate</code>，把末尾路径换成实际解压目录。清单齐全后仍要按 README 启动。</p>
 <p>也可以选择下一项能力，写一个最小实验。写清要验证的输入、预期、失败时如何退回以及开源仓库中最先阅读的函数。</p>
-<footer><a href="lessons/05.md">查看 Markdown 原文</a><a href="#p7">下一页　和 AI 结对</a></footer></article>
-<article id="p7"><h1>和 AI 结对时，一次交给它一个能检查的任务</h1>
+<details class="exercise"><summary>展开本课选练</summary><h3>同伴拿到的包里少了什么</h3>
+<p>在作品根目录打开 <a href="exercises/05/check.mjs">check.mjs</a>，按自己的运行方式填写两行。<code>files</code> 用相对路径和正斜杠，<code>commands</code> 每条对应 README 中的独立一行或行内代码。双终端作品可以从这个例子改起。</p>
+<pre><code class="language-js">const files = ['start.mjs', 'public/index.html', 'lab/start.mjs', 'lab/agent/roles.json'];
+const commands = ['node start.mjs', 'node lab/start.mjs'];
+</code></pre>
+<p>把候选 ZIP 全部解压到作品旁边的新目录 <code>candidate</code>。用 Node.js 24 在自己的作品根目录运行，最后一个参数指向副本中直接放着 README 的目录。</p>
+<pre><code class="language-sh">node exercises/05/check.mjs ../candidate
+</code></pre>
+<p>试着把路径里的一个小写字母改成大写，观察它能不能被查出。脚本只核对文件名和 README 文本。密钥要另查，启动和联机也要实测。</p>
+<p><strong>回到原作</strong>　对照 <code>git ls-files</code> 找出漏交的文件，检查隐私信息，修订并提交。重新导出，换空目录解压，修改命令最后的路径再验。请同伴审阅脚本、独立启动、核对角色并和你互发两条消息，记录实际结果。</p>
+</details><footer><a href="lessons/05.md">查看 Markdown 原文</a><a href="#p10">交作业与互评</a></footer></article>
+<article hidden tabindex="-1" id="p7"><h1>和 AI 结对时，一次交给它一个能检查的任务</h1>
 <p>下面用观星社做例子。把文件名、输入框和报错换成你项目里实际看到的内容。先自己预测结果，再让 Agent 运行检查，把没执行的项目留下来。示例中的对白用于课堂练习。</p>
 <h2>第 1 课　把“帮我做个聊天室”改成可观察的需求</h2>
 <p>模糊需求没有说清 “谁能看见谁”。有些助手会画出自己的消息，再用定时器造一条假回复。给问答窗口和 Coding Agent 同一个版本，观察两者能拿出哪些证据。</p>
@@ -465,7 +580,7 @@ git diff --cached
 </blockquote>
 <p><strong>每次只带走四行</strong>　我要求什么，AI 实际做了什么，哪条证据改变了我的判断，下一次由谁验证。</p>
 <footer><a href="guides/ai.md">查看 Markdown 原文</a><a href="#p8">下一页　两人联机</a></footer></article>
-<article id="p8"><h1>两人联机说明</h1>
+<article hidden tabindex="-1" id="p8"><h1>两人联机说明</h1>
 <p>网页地址决定<strong>谁提供界面</strong>。服务器地址决定<strong>消息到哪里集合</strong>。一个网页在 4173、另一个在 4174 也可以联机。两台电脑上的 <code>127.0.0.1</code> 各指向自己。</p>
 <h2>第一步　先让联调工具试一次</h2>
 <p>第三课先做到这里。原网页还在用本机广播时，收不到工具的消息。</p>
@@ -530,7 +645,7 @@ node protocol/probe.mjs http://127.0.0.1:8787 blue 联调员 "补收二" --watch
 <li><strong>对方能读 JSON，页面没字</strong>　查 <code>text</code> 与本地 <code>body</code>、<code>copy</code> 或 <code>content</code> 的映射。把脱敏记录交给助手，先只修接收方向。</li>
 </ul>
 <footer><a href="guides/pair.md">查看 Markdown 原文</a><a href="#p9">下一页　接口文档</a></footer></article>
-<article id="p9"><h1>星桥聊天接口 v1</h1>
+<article hidden tabindex="-1" id="p9"><h1>星桥聊天接口 v1</h1>
 <p>适用于第 3 课的联网适配和第 4 课的机器人观察。界面、框架、目录和本地消息格式由你决定。把这份文件和自己的项目一起交给 Coding Agent 即可。</p>
 <h2>先把问题缩小到一个房间</h2>
 <ol>
@@ -772,7 +887,7 @@ console.log(page.cursor, page.gap, page.messages);
 <p>先只读我的项目和这份 API.md。找出点击发送、收到消息和更新界面的实际位置，列出本地字段与接口字段的对应关系。保留原界面和交互，先让我确认改动范围。用终端工具证明能入场，再做文本双向收发。只改必要的通信边界，不改服务器。提供验证步骤，至少检查同名不同人、断线后补收和同一个 clientId 重试。不要打印令牌，不要向模型发送入场码。最后指出新增依赖和仍未验证的行为。</p>
 </blockquote>
 <footer><a href="protocol/API.md">查看 Markdown 原文</a><a href="#p10">下一页　提交与互评</a></footer></article>
-<article id="p10"><h1>提交与互评</h1>
+<article hidden tabindex="-1" id="p10"><h1>提交与互评</h1>
 <h2>可直接发群的作业说明</h2>
 <blockquote>
 <p>每课保留自己的作品目录。第一课交一张双页互答截图、启动命令和首版提交号，第二课加新提交号与旧功能测试，第三课加双方编号和一条错误修复，第四课加已脱敏的工具记录与角色变化。第五课交可解压源码包、README、版本标签或提交号、同伴复现记录和 90 秒讲解提纲。统一用课堂代号和课次命名，例如 <code>blue-03.zip</code>、<code>blue-v1.0.0.zip</code>。通过老师指定的私密入口提交。没有账号可直接交 ZIP。严禁打包密钥、真实班级入场码、个人资料、本机环境文件和依赖目录。本机示例码 <code>demo</code> 可以随练习服务提交。借用过参考版请说明用了哪段、自己改了什么。</p>
@@ -872,7 +987,7 @@ git remote -v
 </table></div>
 <p><strong>90 秒展示</strong>　前 15 秒介绍作品与版本。用 30 秒互发并展示自己的改动，25 秒交代一个故障与复测，最后 20 秒展示工具或开源入口并说出下一步。由同伴负责复述一次启动结果。</p>
 <footer><a href="guides/submit.md">查看 Markdown 原文</a><a href="#p11">下一页　开源实验</a></footer></article>
-<article id="p11"><h1>第五课选做实验　改一行，再看一条消息</h1>
+<article hidden tabindex="-1" id="p11"><h1>第五课选做实验　改一行，再看一条消息</h1>
 <p>先选一个问题。想知道“我没传这个字段，谁替我做决定”，做 AstrBot。想知道“断网重发会不会让机器人答两遍”，做 MaiBot。个人作业交一条预测、一次实测和一句解释。</p>
 <h2>先找到项目和版本</h2>
 <p>在 GitHub 搜索表里的完整仓库名，点进 Releases 找到版本，再核对短提交号。页面上默认分支的行号会变化，下表链接都固定到一次提交。阅读 README，找一个项目已经有、你也想要的功能，再打开许可证。</p>
@@ -929,7 +1044,7 @@ python3 -I check.py astrbot
 </ul>
 <p>只提交自己的改动说明、观察到的输出和固定版本链接。两份源码分别按上表的上游许可证管理，练习时保存在课程项目之外。</p>
 <footer><a href="open-source/README.md">查看 Markdown 原文</a><a href="#p12">下一页　Git 速查</a></footer></article>
-<article id="p12"><h1>把能运行的作品留在 Git 里</h1>
+<article hidden tabindex="-1" id="p12"><h1>把能运行的作品留在 Git 里</h1>
 <p>上课时只改 <code>my-chat</code>。旁边的 <code>student</code> 是教材。用新终端进入作品目录，保留正在跑网页的那个终端。每次只执行一组，报错先停。差异或日志占满窗口时按 <code>q</code> 返回。</p>
 <h2>第一课，保存两页真的能互发的版本</h2>
 <p><strong>看位置。</strong> 用 <code>git rev-parse --show-toplevel</code> 查看 Git 眼里的项目根目录。</p>
@@ -967,29 +1082,34 @@ git status --short
 <div class="wide"><table>
 <thead>
 <tr>
-<th>显示</th>
+<th>左列</th>
+<th>右列</th>
 <th>含义</th>
 <th>从哪里看内容</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>??</code></td>
+<td><code>?</code></td>
+<td><code>?</code></td>
 <td>新文件，还没跟踪</td>
 <td>用编辑器打开。暂存后再看差异</td>
 </tr>
 <tr>
-<td><code> M</code></td>
+<td>空格</td>
+<td><code>M</code></td>
 <td>改过，没暂存</td>
 <td><code>git diff</code></td>
 </tr>
 <tr>
-<td><code>M </code> 或 <code>A </code></td>
+<td><code>M</code> 或 <code>A</code></td>
+<td>空格</td>
 <td>修改或新增已经暂存</td>
 <td><code>git diff --cached</code></td>
 </tr>
 <tr>
-<td><code>MM</code></td>
+<td><code>M</code></td>
+<td><code>M</code></td>
 <td>暂存后又改了</td>
 <td>两份差异都看。提交只会取左列</td>
 </tr>
@@ -1013,35 +1133,53 @@ git show lesson-02:exercises/02/README.md
 <h2>每次下课前</h2>
 <p>第三课保存已互通的网页和断线验证，第四课保存自己的模拟角色和启动说明。重复“看状态、点名暂存、读差异、提交、记编号”。<code>git log -5 --oneline</code> 能找到这几次变化。第五课按<a href="#p10">交换与交付</a>打自己的版本标签，先在干净目录复验，再发给搭档。</p>
 <footer><a href="guides/git.md">查看 Markdown 原文</a><a href="#p0">返回首页</a></footer></article></main>
+<noscript>启用 JavaScript 即可切换章节。也可以直接打开 <a href="README.md">学习路线</a>。</noscript>
 <script>
 const menu = document.querySelector('aside'), openMenu = document.querySelector('.head');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  openMenu.setAttribute('aria-expanded', String(open));
+}
 function navigate() {
   const page = document.getElementById(location.hash.slice(1));
   const id = page?.matches('article') ? page.id : 'p0';
-  for (const page of document.querySelectorAll('article')) page.hidden = page.id !== id;
+  for (const item of document.querySelectorAll('article')) item.hidden = item.id !== id;
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash === '#'+id) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  menu.classList.remove('open');
-  openMenu.setAttribute('aria-expanded', 'false');
+  setMenu(false);
   menu.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
-  document.title = document.getElementById(id).querySelector('h1').textContent + ' · 星桥';
+  const current = document.getElementById(id);
+  document.title = current.querySelector('h1').textContent + ' · 星桥';
+  current.focus({preventScroll:true});
   window.scrollTo(0, 0);
 }
-openMenu.onclick = () => openMenu.setAttribute('aria-expanded', String(menu.classList.toggle('open')));
-menu.querySelector('nav').onclick = e => { if (e.target.hash === location.hash) navigate(); };
+openMenu.onclick = () => setMenu(!menu.classList.contains('open'));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    setMenu(false);
+    openMenu.focus();
+  }
+});
+menu.onclick = event => {
+  if (event.target.closest('a')?.hash === location.hash) navigate();
+};
 for (const box of document.querySelectorAll('pre')) {
   const button = document.createElement('button');
-  button.className = 'copy'; button.textContent = '复制';
+  button.className = 'copy';
+  button.textContent = '复制';
   button.onclick = async () => {
     const code = box.querySelector('code');
     try {
       await navigator.clipboard.writeText(code.textContent.trimEnd());
       button.textContent = '已复制';
     } catch {
-      const range = document.createRange(); range.selectNodeContents(code);
-      const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
       button.textContent = '已选中，请复制';
     }
     setTimeout(() => button.textContent='复制',1800);
