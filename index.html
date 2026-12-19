@@ -611,7 +611,7 @@ const commands = ['node start.mjs', 'node lab/start.mjs'];
 </tbody>
 </table></div>
 <p>先在服务器根地址后加 <code>/healthz</code>。看到 <code>"ok":true</code> 表示服务可达。<code>mode</code> 为 <code>off</code> 时第三课仍能互聊。网页的服务器栏只填根地址，去掉 <code>/healthz</code>。</p>
-<p><strong>同机</strong>　在 <code>student</code> 再开一个终端运行下行。换过端口就用实际地址，后面的例子一起换。</p>
+<p><strong>同机</strong>　在 <code>student</code> 再开一个终端运行下行。若从跨网转来，先停止旧联调并关闭用过班级码的终端，从文件夹另开终端，避免旧码覆盖本机的 <code>demo</code>。换过端口就用实际地址，后面的例子一起换。</p>
 <pre><code class="language-sh">node protocol/probe.mjs http://127.0.0.1:8787 blue 联调员 --broken --watch
 </code></pre>
 <p><strong>跨电脑</strong>　由一人按<a href="#p9">接口文档</a>在 <code>student/protocol</code> 用临时入场码运行跨网命令。把示例地址和 <code>blue</code> 换成本组实际值，在 <code>--watch</code> 前加 <code>--broken</code>。停止共享后再输入码。</p>
@@ -671,6 +671,7 @@ node probe.mjs https://chat.example.edu blue 联调员 "收到请回复" --watch
 export ROOM_CODE
 node probe.mjs https://chat.example.edu blue 联调员 "收到请回复" --watch
 </code></pre>
+<p><strong>从班级服务切回本机</strong>　按 Ctrl+C 停止联调，关闭临时终端，从文件夹新开终端。沿用原终端时先清除旧码，PowerShell 执行 <code>Remove-Item Env:ROOM_CODE -ErrorAction SilentlyContinue</code>，zsh 执行 <code>unset ROOM_CODE</code>。再跑本机命令。旧码会覆盖本机的 <code>demo</code>，导致 <code>403 BAD_CODE</code>。</p>
 </li>
 </ol>
 <h2>一次最短的 HTTP 往返</h2>
@@ -889,9 +890,15 @@ console.log(page.cursor, page.gap, page.messages);
 <footer><a href="protocol/API.md">查看 Markdown 原文</a><a href="#p10">下一页　提交与互评</a></footer></article>
 <article hidden tabindex="-1" id="p10"><h1>提交与互评</h1>
 <h2>可直接发群的作业说明</h2>
-<blockquote>
-<p>每课保留自己的作品目录。第一课交一张双页互答截图、启动命令和首版提交号，第二课加新提交号与旧功能测试，第三课加双方编号和一条错误修复，第四课加已脱敏的工具记录与角色变化。第五课交可解压源码包、README、版本标签或提交号、同伴复现记录和 90 秒讲解提纲。统一用课堂代号和课次命名，例如 <code>blue-03.zip</code>、<code>blue-v1.0.0.zip</code>。通过老师指定的私密入口提交。没有账号可直接交 ZIP。严禁打包密钥、真实班级入场码、个人资料、本机环境文件和依赖目录。本机示例码 <code>demo</code> 可以随练习服务提交。借用过参考版请说明用了哪段、自己改了什么。</p>
-</blockquote>
+<p>每课保留自己的 my-chat。按指定的私密入口个人提交，用课堂代号和课次或版本命名。</p>
+<ul>
+<li>第一课交双页互答截图、启动命令和首版提交号。</li>
+<li>第二课补新提交号、旧功能测试和提及反例。</li>
+<li>第三课补一对双向编号、一次错误与修复、断线补收结果。</li>
+<li>第四课补脱敏的查表记录、追问、拒绝和改角色前后的对比。</li>
+<li>第五课交源码 ZIP、README、标签或提交号、同伴首次启动与修订复测记录、90 秒展示提纲。同伴按互评表写五项观察。</li>
+</ul>
+<p>缺 Git 时保留源码并注明进度。借用过参考版请说清用到哪里、自己改了什么。只交可分享的源码和虚构样例，去掉密钥、真实入场码、个人信息、本机配置和依赖目录。本机示例码 demo 可随练习服务提交。</p>
 <h2>先交一份候选包</h2>
 <p>回自己的 <code>my-chat</code>。接手人拿到的 ZIP 没有 Git 历史，作者要在<strong>原仓库</strong>里改、提交、再导出。若没有 Git，按<a href="#p12">Git 速查</a>里的办法保留作品并注明实际完成情况。</p>
 <ol>

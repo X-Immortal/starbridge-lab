@@ -33,6 +33,8 @@
    node probe.mjs https://chat.example.edu blue 联调员 "收到请回复" --watch
    ```
 
+   **从班级服务切回本机**　按 Ctrl+C 停止联调，关闭临时终端，从文件夹新开终端。沿用原终端时先清除旧码，PowerShell 执行 `Remove-Item Env:ROOM_CODE -ErrorAction SilentlyContinue`，zsh 执行 `unset ROOM_CODE`。再跑本机命令。旧码会覆盖本机的 `demo`，导致 `403 BAD_CODE`。
+
 ## 一次最短的 HTTP 往返
 
 在已经打开的本机项目页面的开发者工具控制台分段执行。以下代码只在本机演练房使用。浏览器发 JSON 时用 UTF-8 和 `Content-Type: application/json`。跨域时浏览器可能先自动发 `OPTIONS`，成功是 204。控制台中不要粘贴不理解的代码。
