@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星桥 · 学生手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:275px minmax(0,1fr);background:#fff;
+color:#19294b;font:17px/1.85 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+aside{position:sticky;top:0;height:100vh;overflow:auto;background:#f1f5ff}
+.brand{background:#17294c url('media/sky.jpg') center/cover;color:white;padding:18px 25px;
+display:block;min-height:145px;font-size:23px;font-weight:bold;line-height:1.4;text-decoration:none}
+.brand small{font-size:16px;display:block;margin-top:6px}
+nav{padding:15px 18px}nav a{display:block;padding:5px 12px;text-decoration:none;color:#34456a;font-size:16px}
+nav a[aria-current],nav a:hover{background:#dfe7fc;color:#1739aa;border-radius:7px}
+nav a[aria-current]{font-weight:bold}.quick{margin-top:18px;border-top:1px solid #d4def0;padding-top:14px}
+.quick a{font-size:15px;color:#213ea7}
+main{margin:0 auto;width:100%;max-width:1060px;padding:48px clamp(24px,5.8vw,86px) 80px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}h1{font-size:clamp(28px,3.1vw,42px);margin:0 0 1em;letter-spacing:-.02em}
+h2{font-size:25px;margin:1.9em 0 .6em}h3{font-size:20px;margin-top:1.7em}a{color:#2549bc;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid #ec9a2d;outline-offset:2px}
+li{margin:.5em 0}ul,ol{padding-left:1.55em}blockquote{margin:1.3em 0;border-left:4px solid #4661c9;
+background:#f2f6ff;padding:1px 22px}pre,code{font-family:Consolas,Menlo,monospace;font-size:.94em}
+code{background:#eef2fc;padding:2px 4px;border-radius:4px}pre{background:#16264a;color:#f4f8ff;
+padding:17px 20px;line-height:1.65;overflow:auto;border-radius:10px}pre code{background:none;padding:0}
+button{font:inherit;cursor:pointer;border:none;background:#e8effd;color:#183999;padding:5px 14px;border-radius:6px}
+.copy{float:right;font-size:13px;margin:0 0 8px 14px}.wide{overflow:auto}table{border-collapse:collapse;width:100%;
+font-size:.96em;line-height:1.65;text-align:left}th,td{padding:11px 14px;vertical-align:top;border-bottom:1px solid #dbe2f1}
+th{background:#eaf0ff}td:first-child{min-width:7em}th{text-align:left!important}img{max-width:100%;height:auto}
+footer{margin-top:52px;border-top:1px solid #dbe2f1;padding:18px 0;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+font-size:15px}.head{display:none}[hidden]{display:none!important}
+@media(max-width:820px){body{display:block;font-size:16px}aside{position:static;height:auto}nav{display:none}
+aside.open nav{display:block}.brand{min-height:auto;padding:14px 20px;font-size:19px}.brand small{display:inline;margin-left:9px}
+.head{display:block;float:right;margin:10px 16px}main{padding:30px 18px}table{min-width:530px}pre{font-size:14px}
+h2{font-size:22px}footer{margin:28px 0}}
+@media print{body{display:block;color:#111;font:11pt/1.5 sans-serif}aside,button,footer{display:none}main{max-width:none;padding:0}
+pre,code{color:#111;background:#eee;white-space:pre-wrap;word-break:break-all}tr,blockquote,pre{break-inside:avoid}h1,h2,h3{break-after:avoid}
+a{color:#172649}.wide{overflow:visible}table{min-width:0;font-size:10pt}}
+</style>
+</head>
+<body>
+<aside>
+<button class="head" aria-expanded="false">目录</button>
+<a class="brand" href="#p0">星桥 <small>学生手册</small></a>
+<nav aria-label="内容目录"><a href="#p0">学习路线</a><a href="#p1">环境自检</a><a href="#p2">01　第一条消息</a><a href="#p3">02　谁被提及了</a><a href="#p4">03　同桌收不到</a><a href="#p5">04　谁查了活动表</a><a href="#p6">05　换一个人启动</a><a href="#p7">和 AI 结对</a><a href="#p8">两人联机</a><a href="#p9">接口文档</a><a href="#p10">提交与互评</a><a href="#p11">开源实验</a><a href="#p12">Git 速查</a><div class="quick"><a href="manual.html" target="_blank" rel="noopener">手工查表 ↗</a><a href="media/sky.jpg" target="_blank" rel="noopener">发图素材 ↗</a></div></nav>
+</aside>
+<main><article id="p0"><h1>AI 原生软件开发实践</h1>
+<p>五节直播课里，你会把一个只有输入框的页面改成能和同学联机、能向机器人提问的作品。你决定它长什么样、面向谁、用哪些语言和框架。先给它起个名字，最后请一位没写过你代码的同学把它启动起来。</p>
+<p><strong>先打开<a href="#p1">课前自检</a>。</strong> 这里是 <code>student</code>，手册、接口和工具都在这里。你的作品单独放在旁边的 <code>my-chat</code>。第一次从<a href="https://github.com/X-Immortal/starbridge-starter" rel="noopener" target="_blank">作品起点</a>克隆或从本包离线复制。之后每节都打开自己的同一份作品，按<a href="#p12">Git 速查</a>保存验证过的版本。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>课次</th>
+<th>这一节做的事</th>
+<th>下课时给同伴看</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#p2">01 第一条消息</a></td>
+<td>让发送按钮真的发送</td>
+<td>两页互答，解释刷新后消息去了哪里，留下首个版本</td>
+</tr>
+<tr>
+<td><a href="#p3">02 谁被提及了</a></td>
+<td>改交互、检查旧功能、保存 Git 版本</td>
+<td>一个能运行的提交和一次错误判断的反例</td>
+</tr>
+<tr>
+<td><a href="#p4">03 同桌收不到</a></td>
+<td>让两个不同项目接入同一房间</td>
+<td>双方各自的消息编号、一次错误和重连后的补收</td>
+</tr>
+<tr>
+<td><a href="#p5">04 谁查了活动表</a></td>
+<td>手动跑一遍工具调用，再交给程序</td>
+<td>两轮对话、角色变化、一次成功查询和一次拒绝</td>
+</tr>
+<tr>
+<td><a href="#p6">05 换一台电脑</a></td>
+<td>交换项目、修一处问题、交付版本</td>
+<td>同学的复现记录、自己的版本和下一项开源改进</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>从第二课起，<code>exercises</code> 里每节有一道可独立运行的练习。复制到作品的同名新目录或按 Git 速查按课领取。先完成原作，再做选练。</li>
+<li>实操时打开<a href="#p7">和 AI 结对</a>、<a href="#p8">两人联机</a>、<a href="#p9">接口原文</a>和<a href="#p10">提交与互评</a>。</li>
+<li>没有账号可以照任务卡手写，或担任验收员。不能安装软件可以用同伴的共享窗口、讲师提供的网页以及<a href="manual.html">离线查表练习</a>。</li>
+<li>本包的 <code>start</code> 只给出第一屏。<code>lab</code> 是本机练习用公共服务和工具库，初始不接机器人。<code>protocol</code> 提供公开文档和独立终端工具。<code>media/sky.jpg</code> 是发图练习素材。第五课按<a href="#p11">开源阅读路线</a>追踪一条消息，下载并运行组件是选做。</li>
+<li>每次只向 AI 提供虚构昵称和虚构活动。不要发送密钥、真实姓名、入场码、浏览器凭证或点名册。遇到“已完成”，先让另一端验证。</li>
+</ul>
+<footer><a href="README.md">查看 Markdown 原文</a><a href="#p1">下一页　环境自检</a></footer></article>
+<article id="p1"><h1>课前自检</h1>
+<p>预留 15 分钟。需要一台能编辑文件、能用浏览器的电脑。自检时先关掉以前启动的练习进程。默认用 Windows 11 的 PowerShell 或 macOS 的“终端”。下面的 <code>$HOME</code> 表示当前用户目录。</p>
+<h2>先确认能用哪些工具</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>Windows 主路径</th>
+<th>macOS 对照</th>
+<th>正常现象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>浏览器</td>
+<td>当前稳定版 Edge 或 Chrome</td>
+<td>当前稳定版 Chrome 或 Safari</td>
+<td>能打开两个普通标签页和一个隐私窗口</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td>从 <a href="https://nodejs.org/zh-cn/download" rel="noopener" target="_blank">Node.js 下载页</a>选 24 LTS，按处理器选 x64 或 ARM64 的 .msi。安装后重开终端</td>
+<td>选 24 LTS 的 macOS 安装包。已有 26 LTS 可以沿用</td>
+<td><code>node -v</code> 显示 v24.x 或 v26.x</td>
+</tr>
+<tr>
+<td>Git</td>
+<td><a href="https://git-scm.com/install/windows" rel="noopener" target="_blank">Git for Windows</a>，保留可在命令行中使用的选项</td>
+<td>先试 <code>git --version</code>。缺少时按<a href="https://git-scm.com/install/mac" rel="noopener" target="_blank">官方说明</a>装命令行工具</td>
+<td><code>git --version</code> 显示 git version 2.x，建议 2.30 以上</td>
+</tr>
+<tr>
+<td>编辑器与 AI</td>
+<td>用已有的编辑器和学校允许的 Coding Agent。能切到只读问答、授权读写当前文件夹就够用</td>
+<td>同左，安装时分清 Apple 芯片和 Intel</td>
+<td>打开作品文件夹，询问“只列出这里的文件，不修改”，核对结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一份网页在浏览器执行 JavaScript，<code>node</code> 在终端运行静态服务和练习接口。两者都用 JavaScript，能接触的资源不同。课程主线不需要 <code>npm install</code>、Python、GitHub 账号或付费密钥。请在开课前装好可用工具。系统提示需要管理员权限时，先转到下方的结对方案。</p>
+<h2>一本手册，一份作品</h2>
+<p>在用户目录里新建 <code>class</code> 文件夹。在这个文件夹打开终端。Windows 可以在资源管理器地址栏输入 <code>powershell</code> 后回车，macOS 用终端执行 <code>cd "$HOME/class"</code>。最后这两个目录要并排放。</p>
+<pre><code class="language-text">class/
+  student/    手册、实验服务、联调工具。保留原样。
+  my-chat/    你的网页、README 和 Git 历史。下节课还用它。
+</code></pre>
+<h3>1　领手册</h3>
+<p><strong>有 Git 且能连 GitHub</strong>，从 <a href="https://github.com/X-Immortal/starbridge-lab" rel="noopener" target="_blank">学生仓库</a>克隆。<code>student</code> 已存在就跳过。</p>
+<pre><code class="language-sh">git clone https://github.com/X-Immortal/starbridge-lab.git student
+</code></pre>
+<p><strong>拿到老师的 ZIP</strong>，在 Windows 选择“全部解压缩”到 <code>class\student</code>，macOS 双击解压再改名为 <code>student</code>。应能直接看到 <code>student/selfcheck.mjs</code> 和 <code>student/index.html</code>。若用 GitHub 的 Download ZIP，先将解压出的 <code>starbridge-lab-main</code> 改名为 <code>student</code>。只选一种方式。</p>
+<h3>2　查环境</h3>
+<p>双击 <code>student/index.html</code>，以后断网也能读手册。进入 <code>student</code> 后执行检查。Windows 用 <code>Set-Location "$HOME\class\student"</code>，macOS 用 <code>cd "$HOME/class/student"</code>。</p>
+<pre><code class="language-sh">node -v
+git --version
+node selfcheck.mjs
+</code></pre>
+<h3>3　领作品起点，只做一次</h3>
+<p><strong>已有 <code>my-chat</code> 就从原目录重启。</strong> 新同学先在 <code>student</code> 里选一条路线。两种起点的网页和启动文件相同。</p>
+<p>有 Git 且 GitHub 可用，克隆<a href="https://github.com/X-Immortal/starbridge-starter" rel="noopener" target="_blank">空白作品</a>。这里把课程仓库命名为 <code>course</code>，以后 <code>origin</code> 留给你自己的仓库。下载公开材料不需要账号。</p>
+<pre><code class="language-sh">git clone --origin course https://github.com/X-Immortal/starbridge-starter.git ../my-chat
+</code></pre>
+<p>断网、没安装 Git 或无法访问 GitHub，运行下面的离线命令。它只在旁边新建 <code>my-chat</code>。如果提示已存在，请先确认那是不是你的作品。</p>
+<pre><code class="language-sh">node selfcheck.mjs --start
+</code></pre>
+<h3>4　启动自己的网页</h3>
+<p>看到新目录里有 <code>README.md</code>、<code>public</code> 和 <code>start.mjs</code> 后进入它。Windows 用 <code>Set-Location ..\my-chat</code>，macOS 用 <code>cd ../my-chat</code>。</p>
+<pre><code class="language-sh">node start.mjs
+</code></pre>
+<p>自检会读材料、临时监听本机 4173 和 8787 后释放。终端应停在 <code>本机网页  http://127.0.0.1:4173/</code>。保持它开着，浏览器打开<a href="http://127.0.0.1:4173/" rel="noopener" target="_blank">本机网页</a>，看见“我的聊天室”。此时按钮没有收发逻辑，这就是第一节的任务。关闭服务用 Ctrl+C。以后从 <code>my-chat</code> 重启即可。打开<a href="#p2">第一课</a>，在课尾按<a href="#p12">Git 速查</a>保存自己的版本。</p>
+<p>如果自检时换了端口，后面各课都用你选的那一对。前一个给网页，后一个给接口。请从终端复制实际地址，两个页面要一起换。</p>
+<p>若连续遇到占用，网页用 <code>node start.mjs 0</code>，接口用 <code>node lab/start.mjs 0</code>。系统会分别挑空闲端口，重启时可能改变。网页打开“本机网页”一行，客户端的服务器设置和联调工具使用“服务器地址”一行，末尾不带 <code>/healthz</code>。</p>
+<h2>哪一步卡住了</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先检查</th>
+<th>可继续做的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“无法识别 node”或 command not found</td>
+<td>关闭终端重新开。Windows 查 <code>Get-Command node</code>，macOS 查 <code>command -v node</code></td>
+<td>没有安装权限就用同伴共享窗口，自己写输入和预期，再负责验收</td>
+</tr>
+<tr>
+<td>找不到 start.mjs 或 selfcheck.mjs</td>
+<td>Windows 看 <code>Get-Location</code> 和 <code>Get-ChildItem</code>，macOS 看 <code>pwd</code> 和 <code>ls</code></td>
+<td>确认已完整解压。前者在 <code>my-chat</code>，后者在 <code>student</code></td>
+</tr>
+<tr>
+<td>端口已占用</td>
+<td>找到自己上次开的终端按 Ctrl+C。不要停止不认识的程序</td>
+<td>用 <code>node selfcheck.mjs 4174 8788</code> 检查备用端口。网页改 <code>node start.mjs 4174</code>，所有标签页一起换成 4174。服务改 <code>node lab/start.mjs 8788</code>，客户端和联调命令也要一起换</td>
+</tr>
+<tr>
+<td>网页全白或模块加载失败</td>
+<td>地址应以 http 开头，不能是 file 或压缩包预览</td>
+<td>从终端复制完整地址。开发者工具 Console 里先读第一条红字</td>
+</tr>
+<tr>
+<td>点了 AI 只有文字回答</td>
+<td>检查是否只开了问答、打开了单个文件或选错目录</td>
+<td>用编辑器打开 <code>my-chat</code> 整个目录，确认它只在这个目录操作。无账号则手工输入一小段，双页实测</td>
+</tr>
+<tr>
+<td>Git 未安装</td>
+<td>第一节先保留作品文件夹，第二节与有 Git 的同伴结对</td>
+<td>在他的独立练习目录共同检查差异，记录自己负责的验收</td>
+</tr>
+<tr>
+<td>没有模型密钥</td>
+<td>无需申请</td>
+<td>第四节用本地模拟，或直接双击 <a href="manual.html">manual.html</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>进群报到</strong>　只发“系统 / Node 版本 / Git 是否可用 / 页面能否打开 / 想结对的角色”。有报错时摘出第一行，遮住用户名和路径中的个人信息。</p>
+<footer><a href="guides/setup.md">查看 Markdown 原文</a><a href="#p2">下一页　01　第一条消息</a></footer></article>
+<article id="p2"><h1>第 1 课　第一条消息能到哪里</h1>
+<p><strong>起点</strong>　<a href="#p1">自检</a>后打开自己的 <code>my-chat</code>。已有网页也可以沿用。终端执行 <code>node start.mjs</code>，同一浏览器开两个 <a href="http://127.0.0.1:4173/" rel="noopener" target="_blank">普通标签页</a>，暂时把它们叫甲、乙。</p>
+<h2>先发出一条</h2>
+<ol>
+<li>在问答窗口和能操作项目的 Coding Agent 中分别输入下面的同一需求。对照谁给建议、谁读了哪个文件、谁运行了什么命令。准许写入前看清工作目录。第一次生成超过 3 分钟，就让同伴读需求，自己按提示分拆。</li>
+<li>甲发“能看见吗？”，乙发“看见了，你也去观星吗？”。<strong>先看对方窗口</strong>，再看自己。同一句发两次应见两条，每发一次只出现一条。</li>
+<li>自己选一种能区分说话者的方式，改标题、颜色或排列。拒绝空白，输入 <code>&lt;b&gt;星星&lt;/b&gt;</code> 时要求原样显示。</li>
+<li>再开隐私窗口丙。先写下预测。丙能补看旧话吗？丙能收到甲现在发的消息吗？只刷新乙，甲和乙各剩多少条？记录你实际看到的结果。</li>
+</ol>
+<blockquote>
+<p>在当前文件夹里，只改 public/index.html，让同一浏览器同一地址的两个普通标签页能互相发文字。用浏览器自带的 BroadcastChannel，不装依赖。自己和对方都只显示一次，不能发纯空白，用户输入按纯文本显示。保留我的标题和配色。先说要改哪里，完成后告诉我你实际验证了什么。</p>
+</blockquote>
+<h2>你来判断</h2>
+<p>如果助手只说“我已经加了聊天记录”，证据够吗？向它要改动文件和运行结果，自己验证另一页有没有显示。选哪种工具取决于你此刻需要解释、修改还是运行。能读文件、获准执行命令、收集结果的工作环境叫 Harness。浏览器和 Node.js 才执行应用的代码。</p>
+<h2>卡住时逐层打开</h2>
+<ol>
+<li>在两个页面分别读地址栏。协议、主机、端口必须一致，还要在同一浏览器存储分区。<code>localhost</code> 与 <code>127.0.0.1</code> 是不同主机名。</li>
+<li>查找表单提交、显示新消息和接收事件三个位置。提交后整页重载时先看 <code>preventDefault()</code>。只有自己看见，查发送事件。只有对方看见，查本页显示。</li>
+<li>让 Agent 只解释 <code>new BroadcastChannel('desk')</code>、<code>postMessage</code> 与 <code>onmessage</code> 的关系。通道名在两页要相同。广播不会送回发出它的对象，自己要画一次。</li>
+</ol>
+<p><strong>自测与保留</strong>　按 Ctrl+C 停服，重新启动再开两页。能双向发、能指出边界、能说明“关掉的页面不保存对话，源码仍在目录”，就把 <code>my-chat</code> 留给下一节。在 <code>README.md</code> 写下你实际用过的启动命令和地址。按<a href="#p12">Git 速查第一节</a>逐步确认目录、查看差异、暂存并提交。把 <code>git log -1 --oneline</code> 读给同伴听。没有 Git 就保存本课源码 ZIP，下节开场补做。</p>
+<p><strong>接续</strong>　若没能发出消息，请老师单发 <code>01-rescue.zip</code>。按 Ctrl+C 停下自己的网页，在新目录解压参考版，用 <code>node start.mjs</code> 体验双页收发。对照自己的表单、发送事件、显示函数，只迁回缺少的部分。若使用表单的 <code>onsubmit</code>，核对按钮是 <code>type="submit"</code> 并阻止默认刷新。先停参考版，再重启自己的作品。分别点按钮、按回车，检查两种方式各只发一条。</p>
+<p><strong>挑战</strong>　再开一个同源页面，故意让通道名不同。设计一次实验，分清“地址不同”和“通道不同”两种失败。</p>
+<footer><a href="lessons/01.md">查看 Markdown 原文</a><a href="#p3">下一页　02　谁被提及了</a></footer></article>
+<article id="p3"><h1>第 2 课　谁被提及了</h1>
+<p><strong>起点</strong>　继续在自己的 <code>my-chat</code> 工作。按 README 重启网页，用两个普通标签页互答。请同伴选一个数字，确认两边各收到一次。另开一个终端，仍在作品根目录，专门用来查版本。</p>
+<h2>从上次能运行的提交开始</h2>
+<pre><code class="language-sh">git rev-parse --show-toplevel
+git status --short
+</code></pre>
+<p>根目录应是你的作品。按<a href="#p12">Git 速查</a>处理未建仓、指向父目录或已有改动的情况。不要在 <code>student</code> 里操作。确认目录正确后，看 <code>git log -1 --oneline</code> 和 <code>git show --stat HEAD</code>。指给同伴看你上次保存的双页收发和 README。只看到课程模板、还没有自己的提交，就先按第一课的保存步骤补做。无需再复制、克隆或初始化。</p>
+<h2>让昵称跟消息一起到达</h2>
+<ol>
+<li>请 Agent 只读项目，指出“按发送”“真正送走”“收到”“画到屏幕”的四个位置。先把发送、订阅、关闭集中到收发文件或已有的消息服务里，双页互答一次。若两边各多了一条，查旧监听和新模块是否都在画。</li>
+<li>再让一条消息带上编号、昵称和正文。<strong>同名同学也能发言</strong>，别拿昵称判断唯一身份。昵称用无空格的短名，提及按空白分词。让对方发 <code>@小满 看过来</code> 和 <code>@小满月 看过来</code>，再把半角空格换成全角空格。小满只应在被完整提及时收到提醒。提醒方式由你定，保留原文。</li>
+<li>说给同伴听，HTML、CSS、JavaScript 各自负责什么，哪个文件依赖哪个。若助手想引入库，先问“浏览器已有的能力缺了什么？安装和升级由谁负责？”使用框架的同学保留自己的包管理器和锁文件。</li>
+</ol>
+<blockquote>
+<p>先只读我的项目，指出消息字段和四个入口，等我选好改动位置。先只抽出本地广播，保留界面、点击、回车与重启方法。我用两页复验后，再加昵称与完整提及。不联网，不装新库。每步列出改过的文件、差异和没实测的部分。</p>
+</blockquote>
+<p><strong>给新功能留一个可恢复的版本。</strong> 先试普通互答、纯空白和提及正反例。看 <code>git status --short</code> 与 <code>git diff</code>。新文件可能只显示 <code>??</code>，暂存后才能在差异中读到内容。下例按手写版的文件名写，换成你实际改过的文件。先确认没有别的暂存内容。</p>
+<pre><code class="language-sh">git add -- public/index.html public/transport.mjs public/message.mjs
+git diff --cached
+</code></pre>
+<p>文件齐全、改动符合预期，再执行这一条。若有命令报错，先处理报错。</p>
+<pre><code class="language-sh">git commit -m "拆出本地收发并加入昵称与提及提醒"
+</code></pre>
+<p>用 <code>git log -1 --oneline</code> 记下编号。时间充足再做引用和图片。用两条相同正文确认引用能按消息编号指对。用 <a href="media/sky.jpg">sky.jpg</a> 试单独发图，限 128 KiB 以内的 PNG 或 JPEG。选大图要保留文字并说明原因。正在做选做项的同学先跟讲师看下一段，别在未完成的修改里制造故障。</p>
+<h2>这次修改能收吗</h2>
+<p>助手说“已简化提及判断，原来能提醒的人仍能收到提醒。”如果只能再发一条，你发什么？</p>
+<ol>
+<li><strong>先确认能恢复。</strong> 只在已经提交、工作区干净的作品练习。执行 <code>git ls-files --error-unmatch -- public/message.mjs</code>，按实际路径替换。查不到文件或还有改动，就指挥讲师在副本里演练。</li>
+<li><strong>只改一行。</strong> 把提及判断临时换成 <code>text.includes('@' + name)</code>，按你的变量名调整。刷新两页，重试刚才两句。用 <code>git diff -- public/message.mjs</code> 找到让小满误亮的那一行。请助手只在独立测试文件补一个反例，先看它失败。有 Node 测试时运行 <code>node --test</code>，检查确实跑了该用例。没有测试时用两页重放并记下预期和实际结果。</li>
+<li><strong>只撤误改。</strong> 看 <code>git status --short</code>，目标文件应只有第二列 <code>M</code>。确认差异只有刚才那处未暂存误改，再执行 <code>git restore -- public/message.mjs</code>。它会丢弃该文件全部未暂存改动。若已经暂存、提交或夹杂自己的工作，先停下，对照<a href="#p12">Git 速查</a>和同伴一起判断。</li>
+<li><strong>用同一输入复验。</strong> 刷新两页重发正反例，试普通互答，重跑已有测试。新增的测试仍在时，审查后单独提交。只做了演练、恢复后没有改动，就沿用刚记下的提交。</li>
+</ol>
+<p><strong>下课凭证</strong>　给同伴展示一项新交互和旧功能，留下可运行提交号、提及反例、发送与接收的位置。下一课先试同一条消息能否到达另一台电脑。</p>
+<p><strong>接续与挑战</strong>　还没提取收发就先圈出原页面的两个位置。需要参考时请老师单发 <code>02-rescue.zip</code>，在旁边解压，运行 <code>node start.mjs 0</code> 和 <code>node --test</code>。用终端给出的地址验证，再回自己的作品补缺的部分。课后试试引用的原文消失时该怎样提示。</p>
+<p><strong>选做</strong>　按<a href="#p12">Git 速查</a>领取第二课练习，在 <code>my-chat</code> 运行 <code>node exercises/02/check.mjs</code>。先看两条误判，修正后再补一个能识别旧写法的例子。回到自己的页面重试。</p>
+<footer><a href="lessons/02.md">查看 Markdown 原文</a><a href="#p4">下一页　03　同桌收不到</a></footer></article>
+<article id="p4"><h1>第 3 课　同桌为什么收不到</h1>
+<p><strong>起点</strong>　在 <code>my-chat</code> 执行 <code>git log -1 --oneline</code> 和 <code>git status --short</code>，核对上节可运行版本和未完成改动。按 README 启动原网页，向同伴指出你要保留的交互、发送和接收位置。两人各用自己的电脑，甲发“能看见吗？”。只有一台电脑就用普通和隐私窗口。谁看见了？消息有没有离开浏览器或自己的服务器？</p>
+<h2>先证明服务能用</h2>
+<p>先按<a href="#p8">两人联机说明</a>做第一步。观察健康页、联调工具故意发错的 400 和修正后的编号。此时让工具等着，自己的网页还没有接入。把 <a href="#p9">API.md</a> 作为附件加到当前编程对话中，或将原文粘贴进去。Agent 仍只打开自己的项目，真实地址与入场码只在运行时填。</p>
+<blockquote>
+<p>先读我现在的收发实现和 API.md。只列出按下发送、数据出门、接收、画消息的真实位置。按“本地字段 / 公共字段 / 转换位置”列对应关系。不要迁移旧历史，不换 UI，不换框架。等我选好改动位置再写代码。</p>
+</blockquote>
+<h2>你的项目从哪里接出去</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>你现在有什么</th>
+<th>最先要改的位置</th>
+<th>什么应该继续工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一个 HTML 文件</td>
+<td>找 <code>postMessage</code> 和 <code>onmessage</code>，或点击和绘制函数。在原脚本旁边加一个小的联网函数</td>
+<td>自己的输入框、键盘事件、气泡和配色</td>
+</tr>
+<tr>
+<td>Vue、React 或其他组件</td>
+<td>改已有消息服务或 hook，在页面卸载时停掉旧轮询。用接口返回的编号当渲染键</td>
+<td>原组件、状态容器、路由。检查重新进入房间是否多了一条计时器</td>
+</tr>
+<tr>
+<td>自己的本地服务</td>
+<td>选浏览器直连，或让本地服务转发。转发时每个操作者有独立会话，保留旧接口</td>
+<td>原页面和本机历史。新发消息只走一条路径，历史不批量上传</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>你来判断</strong>　聊天记录原本有 <code>id</code>，它可能是按钮随机生成的字符串。现在发送重试、判断自己、引用对方分别需要什么编号？先写出三列再写代码。</p>
+<blockquote>
+<p>只改我选的收发入口和必要的连接设置，地址、房间、码由我运行时填写。先做入场、发送文字、读回并交给原页面显示。只在内存里保存凭证，别打印 token。保留原交互。让我试过一来一回，再做断网保留草稿、补收、重试和退出停读。列出实际测试结果与还没验证的部分。</p>
+</blockquote>
+<h2>分级提示</h2>
+<ol>
+<li>先只做 <code>POST /api/join</code>。把返回的个人凭证保存在内存，每次重入清空旧游标。身份由服务端给出。</li>
+<li>再做一个 <code>POST /api/messages</code> 和一次 <code>GET /api/messages?after=0</code>。请求体的字段名按文档拼写。拿到 JSON 后才交给原来的绘制函数。</li>
+<li>发成功后只靠下一轮读取显示自己，或按房间消息 <code>id</code> 去重。上次读取完成后再等约 1 秒，不能同时起多条轮询。<code>after</code> 取已处理批次的 <code>cursor</code>。断网保留原稿和编号，401 停止旧轮询。先测普通文字，图和引用最后接。</li>
+</ol>
+<h2>自测与保存</h2>
+<p>回到<a href="#p8">联机说明</a>第二步，先用自己的网页读联调员的话，回一句。再做临时尾号互答、断线补收、原稿重发。重试上节的一项交互。让搭档指出一对消息编号，以及失败时是哪一个请求出了问题。</p>
+<p><strong>保存自己的联网版本。</strong> 回 <code>my-chat</code> 查看 <code>git status --short</code>、<code>git diff</code>。按<a href="#p12">Git 速查</a>只暂存联网改动。手写版示例为 <code>git add -- public/index.html public/transport.mjs</code>。检查 <code>git diff --cached</code> 里的新旧文件，确认没有真实入场码、令牌或临时日志，再按实际改动提交，例如 <code>git commit -m "接入班级房间并在断线后补收消息"</code>。记下 <code>git log -1 --oneline</code> 的编号。下节还要用这份网页，把它连接到你自己的机器人服务。</p>
+<p>只在参考页联机成功，就留下原作最后成功的请求和下一步，保留上次可运行编号。</p>
+<p><strong>接续</strong>　先用联调工具扮演乙，保住甲的原作。若仍跟不上，向老师要 <code>03-rescue.zip</code>，解压到旁边的新目录，先停自己的联调工具和旧 8787 服务，再用 <code>node start.mjs</code> 打开两种页面。重新入场，换一个尾号验证。</p>
+<ul>
+<li>手写过 <code>connect(show)</code> 的同学可以向老师要手动联网卡。改成先等待入场，再把收到的消息交给原来的 <code>show</code>。发送用 <code>clientId</code>，收到时用 <code>userId</code> 认出自己。直接换文件会让旧调用失效。</li>
+<li>自己设计了字段的同学看电台 <code>public/relay/line.mjs</code>，发送读 <code>pack</code>，接收读 <code>unpack</code>。写出你项目中对应的字段，只把缺的转换迁回原作。再用新尾号双向试一次。</li>
+</ul>
+<p><strong>挑战</strong>　对照 <a href="https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Overview" rel="noopener" target="_blank">HTTP</a> 和 <a href="https://developer.mozilla.org/zh-CN/docs/Web/API/WebSocket" rel="noopener" target="_blank">WebSocket</a>。两个人都保持沉默一分钟，每秒轮询会发出多少次读取？若改成长连接，你还需要解决哪两个断线问题？</p>
+<p><strong>选做</strong>　按<a href="#p12">Git 速查</a>领取第三课练习。在 <code>my-chat</code> 运行 <code>node exercises/03/check.mjs</code>。题里留了一处待补的判断。读完 7、发出 9，怎样让夹在中间的 8 也能显示？补完后回两页做一次交错发送。</p>
+<footer><a href="lessons/03.md">查看 Markdown 原文</a><a href="#p5">下一页　04　谁查了活动表</a></footer></article>
+<article id="p5"><h1>第 4 课　到底谁查了活动表</h1>
+<p><strong>起点</strong>　在 <code>my-chat</code> 用 <code>git log -1 --oneline</code> 核对第三课的联网提交，用 <code>git status --short</code> 看还改了什么。保留已联机的网页。先双击<a href="manual.html">手工查表练习</a>，你担任程序。处理观星查询，再处理游泳请求。问同伴“哪一行第一次出现了地点？模型发出工具名时，活动表已经读过了吗？”</p>
+<h2>让你的程序接手</h2>
+<ol>
+<li>如果还在运行第三课的联调工具、<code>student/lab</code> 或参考服务，分别按 Ctrl+C 停掉它们。使用班级地址的同学只退出房间。<strong>今天要改自己电脑上的服务。</strong> 讲师的班级服务照常运行，它不会读到你改过的角色文件。</li>
+<li>在 <code>my-chat</code> 按 README 启动网页，保留这个终端。另开一个终端也进 <code>my-chat</code>。下面假设 <code>my-chat</code> 和 <code>student</code> 同在 <code>class</code> 下。先确认当前目录还没有 <code>lab</code>，再按系统选一条，<strong>只复制一次</strong>。上次已复制就继续用原副本。已有自己的同名目录则改用 <code>activity-lab</code>，后面所有路径一起换名。</li>
+</ol>
+<p><strong>Windows PowerShell</strong></p>
+<pre><code class="language-powershell">Copy-Item -Recurse ..\student\lab .\lab
+</code></pre>
+<p><strong>macOS 终端</strong></p>
+<pre><code class="language-sh">cp -R ../student/lab ./lab
+</code></pre>
+<p>确认能找到 <code>my-chat/lab/assistant.mjs</code>，再从 <code>my-chat</code> 启动接口。若网页或自己的后端占了 8787，可用 <code>node lab/start.mjs 8788</code>。每次都用终端显示的地址。</p>
+<pre><code class="language-sh">node lab/start.mjs
+</code></pre>
+<ol start="3">
+<li>看<a href="http://127.0.0.1:8787/healthz" rel="noopener" target="_blank">默认健康页</a>，初始 <code>mode</code> 为 <code>off</code>。用原网页连本机服务器，默认 <code>http://127.0.0.1:8787</code>、<code>blue</code>、<code>demo</code>。双页互答，试着问小星。若还没接通，先按<a href="#p8">两人联机</a>查收发，沿用刚开的接口。</li>
+<li>只停接口，在自己的 <code>lab/assistant.mjs</code> 按注释接入 <code>mock</code>。重启 <code>node lab/start.mjs</code>，确认健康页变为 <code>mock</code>。刷新网页，<strong>重新入场</strong>。用原来的角色做对照，先看机器人有没有答复。</li>
+<li>给助手附上<a href="#p9">接口文档</a>，请它补上模式和步骤。没有助手时先查看 Network 里消息读取响应中的 <code>role</code> 和 <code>trace</code>，手写版可请老师发第四课接续片段。</li>
+</ol>
+<blockquote>
+<p>保留我第三课的页面、入场和收发协议。请找出机器人回复从接收到显示经过的字段转换。按入场返回的 mode 显示关闭、模拟或真实模式，真实模式提示可能计费。只给有记录的机器人回复按原顺序显示 trace 里每一项的 step 和 detail，全部用纯文本。保留普通消息原样。只连本机模拟服务，不要调用外部模型。</p>
+</blockquote>
+<h2>等到每次回应再问下一句</h2>
+<p>改好显示后刷新并重新入场，换到新身份。房间里可能已有之前的答复，按消息编号找本轮结果。两次问小星时用同一页，别中途重入。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>你要找的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@小星 查一下观星活动在哪儿？</code></td>
+<td>默认开场是“抬头看看！”。依次找到模型输入、请求、程序查表、回填、最终回答。地点是理科楼天台</td>
+</tr>
+<tr>
+<td><code>@小星 那几点开始？</code></td>
+<td>记录带入前一轮，输出周五 19:30</td>
+</tr>
+<tr>
+<td><code>@阿舟 那几点开始？</code></td>
+<td>新会话首次向阿舟提问时，他没有你和小星的上文</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现在改角色。</strong> 保存上面的证据，只停接口服务。在 <code>lab/agent/roles.json</code> 改小星的 <code>opening</code>，用 UTF-8 保存。Windows PowerShell 5.1 查看中文用 <code>Get-Content -Encoding UTF8 lab/agent/roles.json</code>。重启 <code>node lab/start.mjs</code> 后重新入场。先问 <code>@小星 那几点开始？</code>，检查新开场白和带入 0 轮的记录。再把观星活动问完整，地点应该和之前一样。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>再做两次测试</th>
+<th>你要找的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@小星 查一下游泳活动在哪儿？</code></td>
+<td>看到工具请求和停止，看不到执行与结果回填</td>
+</tr>
+<tr>
+<td><code>@阿舟 @小星 观星</code></td>
+<td>数清真人消息之后有几条机器人消息，解释触发条件</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>你来判断</strong>　把“上周喜欢的活动”“本轮最近三次问答”“重启后保留的开场白”分到长期记忆、上下文和配置中。要让多个客户端按标准发现工具，可再了解 MCP。把反复用到的工作说明写进 <code>SKILL.md</code>，属于可复用的技能。两者都不能替程序授予权限。</p>
+<p><strong>分级提示</strong>　先在健康页确认模式。其次检查半角 @、名字和空格是否在正文最前面。最后看完整的 GET 响应，若已有 <code>trace</code>，只改展示。查不到记录时，在同一台电脑另开一页，接入同一服务，再发同样的文本。</p>
+<p><strong>自测与保存</strong>　再试一次普通互答。保存两轮回答、一次拒绝和改角色前后的脱敏记录。更新 README，写清两个终端的目录、启动命令、网页和接口地址、本机练习码、你的开场白与停止方法。</p>
+<p>回到 <code>my-chat</code>，用 <code>git status --short --untracked-files=all</code> 检查刚复制的目录。确认 <code>lab</code> 只有课程服务和你的修改。按<a href="#p12">Git 速查</a>暂存它、README 和改过的网页文件。手写版示例为 <code>git add -- lab README.md public/index.html</code>。用 <code>git diff --cached --stat</code> 核对服务、活动表和角色文件是否齐全，再看 <code>git diff --cached</code>，排除私人配置和凭据。确认后提交，例如 <code>git commit -m "接入模拟助手并展示查表记录"</code>。记录 <code>git log -1 --oneline</code> 的编号。下次接手人只会拿到这个项目里的文件。</p>
+<p><strong>接续</strong>　生成失败时继续手工练习。老师单发的 <code>04-rescue.zip</code> 在另一目录用 <code>node start.mjs</code> 运行。它默认在 8787 同时提供网页和服务，要先停自己的练习服务。到星桥展开记录。角色文件在参考版的 <code>agent/roles.json</code>。停参考版，回到 <code>my-chat/lab/agent/roles.json</code> 迁回角色改动，重启自己的接口，复验通过后再交。</p>
+<p><strong>挑战</strong>　给自己的活动表新增一条虚构活动，改完重启，证明新活动可查。也可按<a href="#p12">Git 速查</a>领取第四课练习，在 <code>my-chat</code> 运行 <code>node exercises/04/check.mjs</code>。先判断哪些请求能查表，再补题里留空的规则，检查错误字段仍被拒绝。</p>
+<footer><a href="lessons/04.md">查看 Markdown 原文</a><a href="#p6">下一页　05　换一个人启动</a></footer></article>
+<article id="p6"><h1>第 5 课　换一个人能启动吗</h1>
+<p><strong>起点</strong>　找一位没写过这份代码的同学交换包。用 <code>git log --oneline</code> 给搭档指出自己的双页、交互、联网和机器人提交。两人都要当接手人。只交换源码包和 README，修订时各自回原来的 <code>my-chat</code>。</p>
+<h2>给接手人留什么</h2>
+<p>README 写清作品名、解决什么问题、系统与版本、从哪个目录执行哪条命令、打开哪个地址、练习配置、怎么停、如何重置和一条预期输出。把自己的个性化改动单独列出来。假设接手人没有你的账号，默认使用模拟模式。</p>
+<blockquote>
+<p>只读 README 和当前 Git 跟踪的文件。把自己当作第一次拿到压缩包的同学。在新目录里按文档逐条执行，记录第一处无法继续的地方、实际输出、预期与最小修法。不要代替我填任何密钥，不要直接改全项目。</p>
+</blockquote>
+<ol>
+<li><strong>先让对方试。</strong> 先按<a href="#p10">提交说明</a>提交 README、导出候选包，私下交换。接手人先检查启动脚本和命令。作者静音两分钟，记下对方停在哪一步。</li>
+<li><strong>先验角色，再验互通。</strong> 按下面两次实验各做一遍，记录卡点。</li>
+<li><strong>修一个真实问题。</strong> 回自己的仓库修遗漏的第二个终端、写错的端口或缺失的测试图片。若顺利启动，试一次断网、重入、同名或搜索未命中，补一条确实缺少的验证步骤。</li>
+<li><strong>重发并复测。</strong> 先看差异，提交修订，按<a href="#p10">提交说明</a>打标签并重新导出。接手人先停掉候选版的网页和接口，关掉旧页面，换空目录复测问题和一项旧功能。</li>
+<li><strong>借用一项开源能力。</strong> 在<a href="#p11">固定版本阅读路线</a>中选一项。沿一条消息找到入口、转换或去重、下一位接收者。记录版本、许可证和自己项目里的对应位置。课堂读源码，下载组件、修改和运行 Python 小实验是选做。只读时标明“只读”。</li>
+</ol>
+<h2>用两个实验验收同一份作品</h2>
+<p><strong>先验接手的包能独立运行。</strong> 各自在新目录照对方 README 开网页和接口。用本机练习房问一次活动，核对对方的开场白和调用记录。若只有一台电脑，轮流启动两份包。找不到文件时先对照压缩包清单，不要从旁边的 <code>student</code> 目录补文件。</p>
+<p><strong>再让两种页面连同一个服务。</strong> 选择一种条件，按<a href="#p8">联机说明</a>做临时尾号互答，核对房间和两个编号。</p>
+<ul>
+<li>两台电脑有班级地址时，保留两份网页，退出本机房间，各自改填同一个班级 HTTPS 地址和本组凭据。班级服务决定机器人是否启用和采用哪个开场白。</li>
+<li>没有班级地址时，共享一台电脑。只开一份作品的接口，分别从两份作品的目录启动各自网页。课程起点可用 <code>node start.mjs 4173</code> 与 <code>node start.mjs 4174</code>。两边都填同一个本机接口地址、<code>blue</code> 和 <code>demo</code>。先用新尾号互答，再确认小星用了哪份角色文件。</li>
+</ul>
+<p><strong>判断题</strong>　两个仓库都能接消息，你会先借用平台适配、消息去重还是角色管理？先说自己遇到的问题，再说为什么这段代码适用。能读到源码不等于可以任意复制，改编前先核对所选版本和文件的许可。</p>
+<p><strong>分级提示</strong>　第一步对照 README 和压缩包目录。第二步让接手人完整复述实际命令。第三步只复现第一个失败点，例如先打开健康页，再检查客户端填的地址。</p>
+<p><strong>下课自测</strong>　按<a href="#p10">互评表</a>演示双向联机、个性功能、一次失败与修复。保留版本、提交号、源码、README 和接手人结论。没有完成的实验如实标明。</p>
+<p><strong>接续</strong>　接手人没装 Node 时，共用有环境的电脑，仍由对方照文档启动。没有 Git 时按<a href="#p12">Git 速查</a>保留源码并说明缺少的版本记录。生成失败时手改 README。<code>05-rescue.zip</code> 可以用来练讲解与复现，你提交的项目请标明借用的段落和自己实际修改的部分。</p>
+<p><strong>挑战</strong>　按<a href="#p12">Git 速查</a>领取第五课练习，填写你交付时的文件清单。在 <code>my-chat</code> 运行 <code>node exercises/05/check.mjs ../candidate</code>，把末尾路径换成实际解压目录。清单齐全后仍要按 README 启动。</p>
+<p>也可以选择下一项能力，写一个最小实验。写清要验证的输入、预期、失败时如何退回以及开源仓库中最先阅读的函数。</p>
+<footer><a href="lessons/05.md">查看 Markdown 原文</a><a href="#p7">下一页　和 AI 结对</a></footer></article>
+<article id="p7"><h1>和 AI 结对时，一次交给它一个能检查的任务</h1>
+<p>下面用观星社做例子。把文件名、输入框和报错换成你项目里实际看到的内容。先自己预测结果，再让 Agent 运行检查，把没执行的项目留下来。示例中的对白用于课堂练习。</p>
+<h2>第 1 课　把“帮我做个聊天室”改成可观察的需求</h2>
+<p>模糊需求没有说清 “谁能看见谁”。有些助手会画出自己的消息，再用定时器造一条假回复。给问答窗口和 Coding Agent 同一个版本，观察两者能拿出哪些证据。</p>
+<blockquote>
+<p>项目用 node start.mjs 在 4173 提供网页。现在 public/index.html 有 composer 表单、text 输入框和 feed 记录区。我需要同一浏览器的两个普通标签页互发文字，不联网，不装依赖。保留我画的按钮。甲发一次乙只出现一次，乙回一句甲要能看到。请说明你读到的项目结构、准备改的范围和你实际运行的检查。</p>
+</blockquote>
+<p>验收员在另一页输入一个临时决定的数字，拒绝靠预设回复通过。</p>
+<h2>第 2 课　陌生代码和误提醒</h2>
+<blockquote>
+<p>先只读项目。沿“输入一条消息、按 Enter、对方出现内容”找出事件处理、通信、绘制三段代码。分别引用实际文件位置和一行依据。我的页面上传图片时也复用发送函数，告诉我哪里不能随便改。先不要写代码。</p>
+</blockquote>
+<blockquote>
+<p>这次只处理提及识别。昵称是小满，发“@小满 你好”要亮，发“@小满月 你好”不能亮，空格是分隔符。图片和引用沿用原行为。先补一条最小失败用例，让我看到它在旧逻辑下失败，再改目标函数并复跑。若项目没有测试工具，优先用现有运行时内置能力。</p>
+</blockquote>
+<p><strong>模拟答复</strong>　“改好了，<code>text.includes('@' + name)</code> 更简单，原来能提醒的人仍能收到提醒。”你会合并它吗？先在控制台求值 <code>'@小满月 你好'.includes('@小满')</code>，再把结果和第二条验收条件对照。</p>
+<blockquote>
+<p>只审查 git diff。逐条标出这次修改了哪些行为，列出一条可能破坏旧功能的输入和证据。不要顺手格式化其他文件。最后把改动、执行过的测试和预测分开写。</p>
+</blockquote>
+<h2>第 3 课　把真实错误和公开文档放在一起</h2>
+<p>以下输入可以用联调工具的 <code>--broken</code> 选项复现，字段值已换成虚构样本。</p>
+<blockquote>
+<p>我自己的记录是 { copy: "能看见吗？", ticket: "try_0001" }。POST /api/messages 发了 {"clientId":"try_0001","body":"能看见吗？"}，服务返回 400 INVALID_TEXT。请读 API.md 和我的发送函数，指出发送方向哪一个映射不对，只修转换处。成功后读取对方的新消息，确认界面仍读 copy。不要把凭证打印出来。</p>
+</blockquote>
+<p>再问“我点击一次，界面却多了两条，GET 只有一个 id。请从发送回执和轮询两处画消息的可能性查起”。先看网络面板有几次 POST，别在证据不够时换服务器。</p>
+<h2>第 4 课　确认工具执行边界</h2>
+<blockquote>
+<p>同一个会话向小星问观星地点，随后问“那几点开始？”。请只读模型输入摘要、工具请求和结果回填，解释第二问用了哪一轮上下文。再用游泳这个未收录的活动检查是否经过执行。把“模型提出动作”和“程序执行”分别举证。不要读取 .env，也不要尝试联网取模型密钥。</p>
+</blockquote>
+<h2>第 5 课　让接手人的失败成为回归测试</h2>
+<blockquote>
+<p>我给同学的是 git archive 导出的 ZIP。README 只写了 node start.mjs，网页开在 4173，访问 8787/healthz 失败。我电脑上另有一个一直开着的终端。请从压缩包里确认缺了文件还是漏写启动步骤。只改必要的文档或打包路径。另开空目录再启动，留下一条下次可以重复的检查。</p>
+</blockquote>
+<p><strong>每次只带走四行</strong>　我要求什么，AI 实际做了什么，哪条证据改变了我的判断，下一次由谁验证。</p>
+<footer><a href="guides/ai.md">查看 Markdown 原文</a><a href="#p8">下一页　两人联机</a></footer></article>
+<article id="p8"><h1>两人联机说明</h1>
+<p>网页地址决定<strong>谁提供界面</strong>。服务器地址决定<strong>消息到哪里集合</strong>。一个网页在 4173、另一个在 4174 也可以联机。两台电脑上的 <code>127.0.0.1</code> 各指向自己。</p>
+<h2>第一步　先让联调工具试一次</h2>
+<p>第三课先做到这里。原网页还在用本机广播时，收不到工具的消息。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>怎么练</th>
+<th>网页</th>
+<th>聊天服务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同机演练</td>
+<td>在 <code>my-chat</code> 用 <code>node start.mjs</code> 或你原来的命令启动</td>
+<td>另开终端，在 <code>student</code> 执行 <code>node lab/start.mjs</code>。默认 <code>http://127.0.0.1:8787</code>、房间 <code>blue</code>、码 <code>demo</code></td>
+</tr>
+<tr>
+<td>跨电脑同组</td>
+<td>各自启动自己的网页</td>
+<td>都用老师给的同一 HTTPS 根地址、同一房间和入场码。无需在本机另开聊天服务</td>
+</tr>
+<tr>
+<td>没有安装权限</td>
+<td>用搭档的共享窗口或老师提供的页面</td>
+<td>一人操作，一人决定测试输入并核对编号。下一轮换角色</td>
+</tr>
+</tbody>
+</table></div>
+<p>先在服务器根地址后加 <code>/healthz</code>。看到 <code>"ok":true</code> 表示服务可达。<code>mode</code> 为 <code>off</code> 时第三课仍能互聊。网页的服务器栏只填根地址，去掉 <code>/healthz</code>。</p>
+<p><strong>同机</strong>　在 <code>student</code> 再开一个终端运行下行。换过端口就用实际地址，后面的例子一起换。</p>
+<pre><code class="language-sh">node protocol/probe.mjs http://127.0.0.1:8787 blue 联调员 --broken --watch
+</code></pre>
+<p><strong>跨电脑</strong>　由一人按<a href="#p9">接口文档</a>在 <code>student/protocol</code> 用临时入场码运行跨网命令。把示例地址和 <code>blue</code> 换成本组实际值，在 <code>--watch</code> 前加 <code>--broken</code>。停止共享后再输入码。</p>
+<p>看到 <code>400 INVALID_TEXT</code>、重发仍为同一条、回读通过。记下工具发出的正文和编号。<code>--watch</code> 只负责继续读，不能在这个终端里打字回话。让它保持运行，回到<a href="#p4">第三课</a>改自己的网页。</p>
+<h2>第二步　让网页和另一端互答</h2>
+<p>接入后再填服务器、房间、入场码和虚构昵称。用网页读出第一步的消息，回“我看见了”。终端出现网页的昵称、编号和正文后才算来回成功。按 Ctrl+C 只停联调工具。</p>
+<ul>
+<li><strong>两个网页</strong>　甲发“能看见吗？末尾 37”，乙复述原文、昵称和编号，用引用或文字回复“看见 37 了，回你 62”。换两个临时数字再来一次。若没显示编号，查看 Network 里读取消息的响应正文，避开请求头与入场响应。</li>
+<li><strong>同机只有一个网页</strong>　请搭档出一个新数字，把下面的 37 换掉，在 <code>student</code> 执行。网页读出编号，回另一个数字。搭档从终端核对，随后按 Ctrl+C 停工具。</li>
+</ul>
+<pre><code class="language-sh">node protocol/probe.mjs http://127.0.0.1:8787 blue 联调员 "能看见吗？末尾 37" --watch
+</code></pre>
+<h2>第三步　只让一个网页离线</h2>
+<ol>
+<li>只在接收页的开发者工具中把 Network 切到 Offline，保留直播网络。试发“离线草稿”，检查原稿是否还在。若浏览器没有这个选项，换 Edge 或 Chrome，或请搭档操作。</li>
+<li>另一页连发“补收一”“补收二”。只有一个网页时，在 <code>student</code> 用下面两行依次发送。每次运行工具都会重新入场。</li>
+</ol>
+<pre><code class="language-sh">node protocol/probe.mjs http://127.0.0.1:8787 blue 联调员 "补收一"
+node protocol/probe.mjs http://127.0.0.1:8787 blue 联调员 "补收二" --watch
+</code></pre>
+<ol start="3">
+<li>接收页切回 No throttling，先别刷新。等两三轮读取，检查两条各补来一次。先核对草稿是否已经送达。未送达、会话仍有效时用原编号重试，另一端只应看到一次。同机时由第二条命令继续监听，读到草稿再按 Ctrl+C。若返回 401，停止旧轮询，重新加入并核对历史，再决定是否补发。</li>
+<li>有第二间获准使用的房间时再试换房。同机可用 <code>green</code> 和 <code>demo</code>。让搭档在原房发一条，换房后不应收到，回原房后应能补读。</li>
+</ol>
+<p><strong>留下证据</strong>　记下同机或跨网、两条互答编号、一次故障和恢复结果。截图只留虚构正文和编号。</p>
+<h2>如果只在自己屏幕上出现</h2>
+<ul>
+<li><strong>健康页打不开</strong>　查端口和网络。跨网暂时不可用时，两人共享一台电脑完成同机演练。</li>
+<li><strong>能打开但没有消息请求</strong>　查按钮是否仍只画气泡、写缓存或用本地广播。</li>
+<li><strong>发送 201，对方始终空</strong>　核对两端服务器、房间和读取游标。不要用发送回执的编号替代已经读完的游标。</li>
+<li><strong>对方能读 JSON，页面没字</strong>　查 <code>text</code> 与本地 <code>body</code>、<code>copy</code> 或 <code>content</code> 的映射。把脱敏记录交给助手，先只修接收方向。</li>
+</ul>
+<footer><a href="guides/pair.md">查看 Markdown 原文</a><a href="#p9">下一页　接口文档</a></footer></article>
+<article id="p9"><h1>星桥聊天接口 v1</h1>
+<p>适用于第 3 课的联网适配和第 4 课的机器人观察。界面、框架、目录和本地消息格式由你决定。把这份文件和自己的项目一起交给 Coding Agent 即可。</p>
+<h2>先把问题缩小到一个房间</h2>
+<ol>
+<li>
+<p>和同伴核对<strong>服务器地址、房间名和入场码</strong>。同一台电脑演练可以用 <code>http://127.0.0.1:8787</code>、<code>blue</code>、<code>demo</code>。另一个测试房是 <code>green</code>，入场码也是 <code>demo</code>。分处两台电脑时，本机地址各指向自己的电脑，请改用同一个讲师 HTTPS 地址。</p>
+</li>
+<li>
+<p>用网页开发服务器打开自己的项目，例如 <code>http://127.0.0.1:4173/</code>。支持任意端口的 <code>localhost</code>、<code>127.0.0.1</code>、<code>[::1]</code> 和讲师提前登记的 HTTPS 来源。直接双击 HTML 产生的 <code>file:</code> 来源会被拒绝。客户端和聊天服务可分属不同端口。</p>
+</li>
+<li>
+<p>在装有 Node.js 24 的电脑上打开本文件所在目录，运行下面的独立联调工具。它不读你的项目。先看到“回读通过”，再从另一个客户端发一句“我看见了”。终端收到这句话后按 Ctrl+C。</p>
+<pre><code class="language-sh">node probe.mjs --watch
+</code></pre>
+<p>若从 <code>protocol</code> 的上一级启动，改用 <code>node protocol/probe.mjs --watch</code>。默认会实际发送一条“能看见吗？”，重投一次并检查只出现一份。指定服务器、房间、身份和正文可用下列命令。加 <code>--broken</code> 会先向接口发送多余字段 <code>body</code> 并漏掉 <code>text</code>，预期出现 <code>400 INVALID_TEXT</code>，随后按正确格式重试。</p>
+<pre><code class="language-sh">node probe.mjs http://127.0.0.1:8787 blue 联调员 "来自终端" --broken --watch
+</code></pre>
+<p>跨网络时请先用讲师发来的地址代替示例域名。入场码通过当前终端的临时环境变量传入，不在截图、提示词或提交中保留。Windows PowerShell 可在新终端执行以下命令，结束后关闭终端。</p>
+<pre><code class="language-powershell">$env:ROOM_CODE = Read-Host '本组入场码' -MaskInput
+node probe.mjs https://chat.example.edu blue 联调员 "收到请回复" --watch
+</code></pre>
+<p><code>-MaskInput</code> 需要 PowerShell 7。Windows 自带 5.1 可在停止共享屏幕后改用 <code>$env:ROOM_CODE = Read-Host '本组入场码'</code>。macOS 默认 zsh 可用以下命令。</p>
+<pre><code class="language-zsh">read -s "ROOM_CODE?本组入场码 "
+export ROOM_CODE
+node probe.mjs https://chat.example.edu blue 联调员 "收到请回复" --watch
+</code></pre>
+</li>
+</ol>
+<h2>一次最短的 HTTP 往返</h2>
+<p>在已经打开的本机项目页面的开发者工具控制台分段执行。以下代码只在本机演练房使用。浏览器发 JSON 时用 UTF-8 和 <code>Content-Type: application/json</code>。跨域时浏览器可能先自动发 <code>OPTIONS</code>，成功是 204。控制台中不要粘贴不理解的代码。</p>
+<pre><code class="language-js">const base = "http://127.0.0.1:8787";
+const json = { "Content-Type": "application/json" };
+const join = await fetch(base + "/api/join", {
+  method: "POST", headers: json,
+  body: JSON.stringify({ room: "blue", code: "demo", name: "小满" })
+});
+if (!join.ok) throw new Error((await join.json()).error.message);
+const self = await join.json();
+const auth = { Authorization: "Bearer " + self.token };
+console.log(self.room, self.name, self.mode);
+</code></pre>
+<pre><code class="language-js">const draft = { clientId: crypto.randomUUID(), text: "能看见吗？" };
+const sent = await fetch(base + "/api/messages", {
+  method: "POST", headers: { ...json, ...auth },
+  body: JSON.stringify(draft)
+});
+const receipt = await sent.json();
+if (!sent.ok) throw new Error(receipt.error.message);
+console.log(receipt.message.id, receipt.duplicate);
+</code></pre>
+<pre><code class="language-js">const read = await fetch(base + "/api/messages?after=0", { headers: auth });
+const page = await read.json();
+if (!read.ok) throw new Error(page.error.message);
+console.log(page.cursor, page.gap, page.messages);
+</code></pre>
+<p>在本机可信来源或 HTTPS 页面中可使用 <code>crypto.randomUUID()</code>。上面是单次调用。轮询时让上一次请求完成后再等约 1 秒，使用刚刚成功处理的 <code>page.cursor</code>。服务在内存中保存数据，首次进入从 0 开始。</p>
+<h2>端点与返回值</h2>
+<p>所有路径相对服务器根目录。除健康检查和入场外，均在请求头附 <code>Authorization: Bearer &lt;token&gt;</code>，Bearer 后是一个空格。不要把凭证放在地址栏、日志、截图或仓库里。浏览器中用内存变量持有会话，离开时清除。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>请求</th>
+<th>成功时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>检查服务</td>
+<td><code>GET /healthz</code></td>
+<td>200，如 <code>{"ok":true,"mode":"mock"}</code>。只检查聊天进程能否响应</td>
+</tr>
+<tr>
+<td>入场</td>
+<td><code>POST /api/join</code></td>
+<td>200，返回本次会话的 <code>token</code>、<code>userId</code>、<code>room</code>、<code>name</code>、<code>mode</code></td>
+</tr>
+<tr>
+<td>发一条消息</td>
+<td><code>POST /api/messages</code></td>
+<td>201，<code>{"message":{…},"duplicate":false}</code>。原样重试为 200 和 <code>duplicate:true</code></td>
+</tr>
+<tr>
+<td>读取增量</td>
+<td><code>GET /api/messages?after=7</code></td>
+<td>200，<code>{"messages":[],"cursor":7,"gap":false}</code> 表示截至第 7 条还没有更新</td>
+</tr>
+</tbody>
+</table></div>
+<h3>入场与身份</h3>
+<pre><code class="language-json">{"room":"blue","code":"demo","name":"小满"}
+</code></pre>
+<ul>
+<li>房间名、码均为区分大小写的字符串。每个会话只能访问加入的房间。更换房间或昵称时重新入场，重置游标、消息列表、引用和待发状态。</li>
+<li>昵称去掉首尾空白后为 1 到 16 个 Unicode 码点，不含控制和格式字符。保留机器人名“小星”和“阿舟”。同名用户可以同时在线，判断“我的消息”用 <code>message.userId === self.userId</code>。每次入场都产生新身份。房间码用于分组，不证明真实身份。</li>
+<li>令牌自入场起有效 4 小时。刷新页面、会话失效、讲师重置房间或重启服务后重新入场。最多每房 256 个未到期的会话。关闭页面不会立刻释放会话。</li>
+<li><code>mode</code> 取 <code>off</code>（未接机器人）、<code>mock</code>（本地模拟）、<code>live</code>（真实模型）。真实模式可能消耗老师的模型额度，只用获准的虚构课堂信息。</li>
+</ul>
+<h3>发消息</h3>
+<pre><code class="language-json">{"clientId":"msg_0002","text":"@小满 我也去！","replyTo":1}
+</code></pre>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>约定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clientId</code> 必填</td>
+<td>新消息生成一次，8 至 64 位，限英文字母、数字、下划线、短横线。它标记这一次发送意图，与服务端的消息编号分开</td>
+</tr>
+<tr>
+<td><code>text</code> 必填</td>
+<td>字符串，最多 500 个 Unicode 码点。只发图填空字符串。没有图片时至少有一个非空白字符</td>
+</tr>
+<tr>
+<td><code>replyTo</code> 可选</td>
+<td>本房间仍在历史内的正整数消息编号。原文从消息列表按 <code>id</code> 查，找不到时显示“原消息已过期”。不传本地 UUID</td>
+</tr>
+<tr>
+<td><code>image</code> 可选</td>
+<td>原图最多 128 KiB（131072 字节），完整的 <code>data:image/png;base64,...</code> 或 <code>data:image/jpeg;base64,...</code>。服务检查编码、文件头和字节数。浏览器解码失败时显示占位文字。整个 JSON 请求体最多 192 KiB</td>
+</tr>
+</tbody>
+</table></div>
+<p>可选字段没有值时省略，保留 <code>null</code> 会引起校验错误。客户端提交的额外字段会被忽略，包括 <code>role</code>、<code>name</code>、<code>room</code>、<code>trace</code> 和 <code>createdAt</code>。普通 @ 在文字中传递，由各自界面决定高亮。把消息作为文本展示，例如使用 <code>textContent</code>。</p>
+<p>断线时可能已经送达。保留原 <code>clientId</code>、同一会话和整个请求体，原样重试。同会话同编号只接收一次，不会重复触发机器人。改过内容需要新编号。重新入场后先拉取历史、让人检查，再决定是否重发。</p>
+<h3>收消息</h3>
+<p>下面是一个模拟的返回样本。第 2 条引用第 1 条。返回字段可能增加，请只读取自己需要的部分。</p>
+<pre><code class="language-json">{
+  "messages": [
+    {
+      "id": 1, "clientId": "msg_0001", "role": "user",
+      "userId": "2f8057cd-a754-4d23-a825-89cc313db113", "name": "小满",
+      "text": "今晚观星吗？", "createdAt": "2026-12-19T10:00:00.000Z"
+    },
+    {
+      "id": 2, "clientId": "msg_0002", "role": "user",
+      "userId": "75b109ee-9a37-4593-9747-cae39f1c21ee", "name": "阿澈",
+      "text": "@小满 我也去！", "createdAt": "2026-12-19T10:00:04.300Z",
+      "replyTo": 1
+    }
+  ],
+  "cursor": 2,
+  "gap": false
+}
+</code></pre>
+<p>每房间的 <code>id</code> 从 1 开始，逐条加一。不同房间可能有相同编号。<code>createdAt</code> 为 UTC 的 ISO 时间字符串。人类与机器人消息都包含 <code>id</code>、<code>clientId</code>、<code>userId</code>、<code>name</code>、<code>role</code>、<code>text</code>、<code>createdAt</code>，也可能有 <code>image</code>、<code>replyTo</code> 或工具记录 <code>trace</code>。</p>
+<ul>
+<li><code>after</code> 为不带符号的十进制整数，首次请求用 0。一次返回历史中所有编号大于它的消息，按编号从小到大排列，包含自己发出的消息。处理成功后再推进游标。不要用发送回执的 <code>message.id</code> 推进读游标，这会漏掉别人夹在中间的消息。</li>
+<li>每房只保留最近 100 条，含机器人回复。更早的消息不再提供。<code>gap:true</code> 表示你想读的部分历史已被移除。提示历史不完整，按返回顺序补上可见部分，再更新游标。关闭房间保留历史，重置或重启清空。</li>
+<li>把发送回执和轮询结果都用于显示时，同一次入场按 <code>id</code> 去重并按编号排序。也可以只显示轮询结果。不要根据昵称或内容去重。</li>
+<li>网络临时中断时保留游标，等 2 秒再试。避免多个轮询重叠。401 或 403 应停止轮询并提示重入。切换会话时取消旧请求或忽略迟到结果。</li>
+</ul>
+<h3>机器人事件</h3>
+<p>向已启用机器人的房间发送 <code>@小星 观星在哪儿？</code>。只有人类新消息以 <code>@小星</code> 或 <code>@阿舟</code> 开头、后面跟空白或结尾时才触发。先确认人类消息，随后从轮询中接收 <code>role:"bot"</code>、<code>replyTo</code> 指向提问编号的独立回复。机器人回复不触发下一次调用。</p>
+<p>回复的 <code>trace</code> 为 <code>[{"step":"工具请求","detail":"lookup_event(...)"}]</code> 这样的有序记录，可逐步展示。真实模式的模型可能作不同决定。程序只把触发问题、对应角色与同一会话对该机器人的近期对话及必要的工具信息发给模型。原图、引用原文、旁人的聊天不随请求转发。房内其他人能读到提问、工具记录和回答。</p>
+<h2>常见故障与下一步</h2>
+<p>示例错误体为 <code>{"error":{"code":"INVALID_TEXT","message":"请填写 text 字符串，最多 500 个字符。单独发图片时填空字符串。"}}</code>。先读状态码，再看 <code>error.code</code>。浏览器的 <code>fetch</code> 收到 HTTP 错误也会完成，记得检查 <code>response.ok</code>。若代理返回 HTML 或完全无响应，先用浏览器打开同一地址的 <code>/healthz</code>。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>错误码</th>
+<th>先做哪一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td><code>INVALID_NAME</code>、<code>INVALID_CLIENT_ID</code>、<code>INVALID_TEXT</code>、<code>INVALID_IMAGE</code>、<code>INVALID_REPLY</code></td>
+<td>对照字段表检查拼写、类型、长度和是否误传空值</td>
+</tr>
+<tr>
+<td>400 / 415</td>
+<td><code>INVALID_JSON</code>、<code>JSON_REQUIRED</code></td>
+<td>请求体用 <code>JSON.stringify</code>，请求头声明 JSON</td>
+</tr>
+<tr>
+<td>400</td>
+<td><code>INVALID_CURSOR</code></td>
+<td>检查游标是否属于当前房间，清空旧视图后从 0 拉取</td>
+</tr>
+<tr>
+<td>401</td>
+<td><code>SESSION_EXPIRED</code></td>
+<td>检查 Bearer 和空格。停止旧轮询，重新入场</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>BAD_CODE</code>、<code>ROOM_CLOSED</code></td>
+<td>前者核对地址、房间和入场码，后者联系讲师开房</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>ORIGIN_DENIED</code></td>
+<td>网页来源未获允许。浏览器可能只报 CORS 错误。改用本机开发端口或联系讲师</td>
+</tr>
+<tr>
+<td>404</td>
+<td><code>NOT_FOUND</code></td>
+<td>核对 HTTP 方法和路径，有且仅有一个 <code>/api</code> 前缀</td>
+</tr>
+<tr>
+<td>409</td>
+<td><code>REPLY_EXPIRED</code></td>
+<td>取消已失效的引用，经本人确认后再发</td>
+</tr>
+<tr>
+<td>409</td>
+<td><code>CLIENT_ID_CONFLICT</code>、<code>MESSAGE_EXPIRED</code></td>
+<td>前者为编号冲突，后者为已投递但已移出历史。先核对原消息，停止自动重发</td>
+</tr>
+<tr>
+<td>413</td>
+<td><code>BODY_TOO_LARGE</code></td>
+<td>缩小图片或删除附带的大字段</td>
+</tr>
+<tr>
+<td>429</td>
+<td><code>RATE_LIMITED</code></td>
+<td>等一秒再试。每会话每秒最多 6 次发送、10 次读取。全班每秒最多 80 次入场</td>
+</tr>
+<tr>
+<td>429</td>
+<td><code>SESSION_FULL</code>、<code>ROOM_FULL</code></td>
+<td>每会话最多发送 2048 条新消息。前者重新入场，后者联系老师</td>
+</tr>
+<tr>
+<td>500</td>
+<td><code>SERVER_ERROR</code></td>
+<td>保留脱敏的时间、路径、状态码，请讲师检查服务</td>
+</tr>
+</tbody>
+</table></div>
+<h2>给 Coding Agent 的任务</h2>
+<blockquote>
+<p>先只读我的项目和这份 API.md。找出点击发送、收到消息和更新界面的实际位置，列出本地字段与接口字段的对应关系。保留原界面和交互，先让我确认改动范围。用终端工具证明能入场，再做文本双向收发。只改必要的通信边界，不改服务器。提供验证步骤，至少检查同名不同人、断线后补收和同一个 clientId 重试。不要打印令牌，不要向模型发送入场码。最后指出新增依赖和仍未验证的行为。</p>
+</blockquote>
+<footer><a href="protocol/API.md">查看 Markdown 原文</a><a href="#p10">下一页　提交与互评</a></footer></article>
+<article id="p10"><h1>提交与互评</h1>
+<h2>可直接发群的作业说明</h2>
+<blockquote>
+<p>每课保留自己的作品目录。第一课交一张双页互答截图、启动命令和首版提交号，第二课加新提交号与旧功能测试，第三课加双方编号和一条错误修复，第四课加已脱敏的工具记录与角色变化。第五课交可解压源码包、README、版本标签或提交号、同伴复现记录和 90 秒讲解提纲。统一用课堂代号和课次命名，例如 <code>blue-03.zip</code>、<code>blue-v1.0.0.zip</code>。通过老师指定的私密入口提交。没有账号可直接交 ZIP。严禁打包密钥、真实班级入场码、个人资料、本机环境文件和依赖目录。本机示例码 <code>demo</code> 可以随练习服务提交。借用过参考版请说明用了哪段、自己改了什么。</p>
+</blockquote>
+<h2>先交一份候选包</h2>
+<p>回自己的 <code>my-chat</code>。接手人拿到的 ZIP 没有 Git 历史，作者要在<strong>原仓库</strong>里改、提交、再导出。若没有 Git，按<a href="#p12">Git 速查</a>里的办法保留作品并注明实际完成情况。</p>
+<ol>
+<li><strong>先检查。</strong> 用 <code>git rev-parse --show-toplevel</code> 确认目录，用 <code>git status --short --untracked-files=all</code>、<code>git diff</code> 和 <code>git diff --cached</code> 区分修改、新文件和已暂存内容。不要夹带别人的工作。已提交过密钥时先停发、联系老师轮换。只删除当前文件无法清除历史。</li>
+<li><strong>保存交付说明。</strong> 若补写了 README，用 <code>git add -- README.md</code>。另有文件就按实际路径逐个暂存。检查 <code>git diff --cached</code>，确认内容无误再提交，例如 <code>git commit -m "补充聊天室启动说明和验证步骤"</code>。上节已提交且无新变化时沿用原提交。</li>
+<li><strong>核对交出去的内容。</strong> 执行下列只读命令。应没有待交的改动。若只有已核对、决定留在本机的 <code>?? exercises/</code>，这些未跟踪的练习不会进包。看清提交号和文件清单，包括两份启动脚本、角色、活动表、图片与说明。框架项目另查依赖清单、锁文件、子模块或必要的构建步骤。</li>
+</ol>
+<pre><code class="language-sh">git status --short
+git log -1 --oneline
+git ls-tree -r --name-only HEAD
+</code></pre>
+<p><strong>只导出已确认的提交。</strong> 若上级目录已有同名 ZIP，先给新包换名。下面的 <code>blue</code> 换成自己的课堂代号。<code>git archive</code> 只导出指定提交中的受跟踪文件。报错时先查原因，不要把原来的旧包交出去。</p>
+<pre><code class="language-sh">git archive --format=zip --output=../blue-candidate.zip HEAD
+</code></pre>
+<p>按<a href="#p6">第五课</a>私下交换。接手人换新目录照 README 试。作者记下第一次卡点、预期和实际结果。</p>
+<h2>修订后再给版本起名</h2>
+<ol>
+<li>回 <code>my-chat</code>，对照卡点修订。重现旧问题、复测原功能。按上面的步骤检查、暂存、读差异，再用自己的话提交。核对状态、最新提交和标签列表。</li>
+</ol>
+<pre><code class="language-sh">git status --short
+git log -1 --oneline
+git tag --list
+</code></pre>
+<ol start="2">
+<li>确认应交的修改都已提交，最新提交正是刚验收的版本，再创建标签。若 <code>v1.0.0</code> 已存在，换成 <code>v1.0.1</code> 等未用过的版本号，同步换掉后续命令和文件名。保留同学已用过的旧标签。</li>
+</ol>
+<pre><code class="language-sh">git tag -a v1.0.0 -m "观星社课堂版"
+</code></pre>
+<ol start="3">
+<li><strong>创建失败就停下。</strong> 运行 <code>git log -1 --oneline v1.0.0</code>，与刚才的最新提交号逐字比对。两者相同，且上级目录没有同名 ZIP，才导出正式包。</li>
+</ol>
+<pre><code class="language-sh">git archive --format=zip --output=../blue-v1.0.0.zip v1.0.0
+</code></pre>
+<ol start="4">
+<li>请接手人先停旧进程，用另一个空目录重试。交付时附上标签、提交号和复测记录。自己的原仓库要保留，按老师要求另交 <code>git log --oneline</code> 里与课程有关的几条记录，或提供获准访问的私有仓库链接。</li>
+</ol>
+<h2>选用 GitHub 时</h2>
+<p>Git 在本机保存提交，GitHub 托管远端副本。只在学校允许、账号可用且愿意分享时使用。先按<a href="https://docs.github.com/zh/repositories/creating-and-managing-repositories/quickstart-for-repositories" rel="noopener" target="_blank">新建仓库说明</a>选择 Private，不预建 README。核对访问名单、提交历史和提交署名是否适合分享。推送会带上以前的提交。</p>
+<pre><code class="language-sh">git branch --show-current
+git remote -v
+</code></pre>
+<p>按自检页克隆时，<code>course</code> 指向课程起点，保留它。若已有 <code>origin</code>，先核对它是否是你准备分享的<strong>个人私有仓库</strong>。指向其他仓库或当前没有分支名时，先用 ZIP 交付。确认还没有 <code>origin</code>，才把下面的地址换成自己的仓库地址后执行。</p>
+<pre><code class="language-sh">git remote add origin https://github.com/ACCOUNT/REPO.git
+</code></pre>
+<p>用 <code>git remote get-url --push origin</code> 核对推送目标。配置报错、地址不符或权限不明时停下。确认后把 <code>main</code> 换成自己的分支名，执行下行。</p>
+<pre><code class="language-sh">git push -u origin main
+</code></pre>
+<p>推送分支成功后，再用 <code>git push origin v1.0.0</code> 推送已核对的标签。接手人需获授权，选择对应标签下载源码，或 <code>git clone</code> 到新目录后用 <code>git switch --detach v1.0.0</code> 阅读。没有权限就交换 ZIP。</p>
+<h2>接手人记录</h2>
+<p>只拿压缩包和 README。先读启动脚本和依赖，遇到陌生命令请作者解释，不在电脑上执行未知安装命令。怀疑有密钥时停止转发。</p>
+<pre><code class="language-text">作品与版本 ______   接手人课堂代号 ______   系统与 Node 版本 ______
+我从哪个目录执行了什么命令 ______   首次卡在哪里 ______
+修订后的重试结果 ______   复验的一项旧功能 ______
+本机角色与开场白 ______   同机或跨网 ______   双向消息的两个编号 ______
+我最想保留的一项设计 ______   建议下次先改 ______
+</code></pre>
+<p>每项 0 到 2 分。0 表示未展示，1 表示需要提示或只完成一部分，2 表示给出了下表的证据。写证据比打分更重要。没有展示的项目写“未展示”，不要猜测。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>得 2 分要给出的证据</th>
+<th>分数与一句观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可复现</td>
+<td>同伴从空目录只看 README 就能重启</td>
+<td>____</td>
+</tr>
+<tr>
+<td>互通</td>
+<td>不同实现双向收发，能核对房间和两条编号</td>
+<td>____</td>
+</tr>
+<tr>
+<td>个性化</td>
+<td>指出自己作的选择，并实际演示角色、工具或界面行为</td>
+<td>____</td>
+</tr>
+<tr>
+<td>排错</td>
+<td>重现一个故障，解释依据，修订后复测旧功能</td>
+<td>____</td>
+</tr>
+<tr>
+<td>讲解</td>
+<td>说清一条消息的路径、AI 改动如何验收和下一项可借用的开源能力</td>
+<td>____</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>90 秒展示</strong>　前 15 秒介绍作品与版本。用 30 秒互发并展示自己的改动，25 秒交代一个故障与复测，最后 20 秒展示工具或开源入口并说出下一步。由同伴负责复述一次启动结果。</p>
+<footer><a href="guides/submit.md">查看 Markdown 原文</a><a href="#p11">下一页　开源实验</a></footer></article>
+<article id="p11"><h1>第五课选做实验　改一行，再看一条消息</h1>
+<p>先选一个问题。想知道“我没传这个字段，谁替我做决定”，做 AstrBot。想知道“断网重发会不会让机器人答两遍”，做 MaiBot。个人作业交一条预测、一次实测和一句解释。</p>
+<h2>先找到项目和版本</h2>
+<p>在 GitHub 搜索表里的完整仓库名，点进 Releases 找到版本，再核对短提交号。页面上默认分支的行号会变化，下表链接都固定到一次提交。阅读 README，找一个项目已经有、你也想要的功能，再打开许可证。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>先看这里</th>
+<th>本次关注的能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.30.5" rel="noopener" target="_blank">AstrBotDevs/AstrBot</a> v4.30.5，<code>153d3f1</code></td>
+<td><a href="https://github.com/AstrBotDevs/AstrBot/blob/153d3f119fbb090e3967e372856e661e30c23bc0/README_zh.md#L41-L54" rel="noopener" target="_blank">中文 README</a> 和 <a href="https://github.com/AstrBotDevs/AstrBot/blob/153d3f119fbb090e3967e372856e661e30c23bc0/pyproject.toml#L3-L7" rel="noopener" target="_blank">AGPL-3.0-or-later 声明</a>、<a href="https://github.com/AstrBotDevs/AstrBot/blob/153d3f119fbb090e3967e372856e661e30c23bc0/LICENSE" rel="noopener" target="_blank">许可证</a></td>
+<td>网页聊天如何决定模型是否逐段输出</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Mai-with-u/MaiBot/releases/tag/v1.4.11" rel="noopener" target="_blank">Mai-with-u/MaiBot</a> v1.4.11，<code>efa9bdf</code></td>
+<td><a href="https://github.com/Mai-with-u/MaiBot/blob/efa9bdfd15db291ffd4d1b861fa9b8bcd3f65b9c/README.md#L53-L66" rel="noopener" target="_blank">README</a> 和 <a href="https://github.com/Mai-with-u/MaiBot/blob/efa9bdfd15db291ffd4d1b861fa9b8bcd3f65b9c/LICENSE" rel="noopener" target="_blank">主项目 GPL-3.0 许可证</a></td>
+<td>同一条消息的两次投递如何共用一个编号</td>
+</tr>
+</tbody>
+</table></div>
+<p>选一条文字“观星活动在哪儿？”往前找入口，往后找去向。只读下列几个位置就能开始讨论。</p>
+<ul>
+<li>AstrBot 的 <a href="https://github.com/AstrBotDevs/AstrBot/blob/153d3f119fbb090e3967e372856e661e30c23bc0/astrbot/dashboard/services/chat_service.py#L1368-L1395" rel="noopener" target="_blank">聊天服务</a> 读取请求，<a href="https://github.com/AstrBotDevs/AstrBot/blob/153d3f119fbb090e3967e372856e661e30c23bc0/astrbot/core/platform/sources/webchat/request_flags.py#L3-L31" rel="noopener" target="_blank">开关解析器</a> 决定 <code>enable_streaming</code> 的值，<a href="https://github.com/AstrBotDevs/AstrBot/blob/153d3f119fbb090e3967e372856e661e30c23bc0/astrbot/core/pipeline/process_stage/method/agent_sub_stages/internal.py#L130-L148" rel="noopener" target="_blank">内部智能体</a> 读取这个开关。如果页面明确传了布尔值，程序还会选默认值吗？</li>
+<li>MaiBot 的 <a href="https://github.com/Mai-with-u/MaiBot/blob/efa9bdfd15db291ffd4d1b861fa9b8bcd3f65b9c/src/plugins/built_in/telegram_adapter/plugin.py#L316-L332" rel="noopener" target="_blank">Telegram 插件</a> 交出消息编号，<a href="https://github.com/Mai-with-u/MaiBot/blob/efa9bdfd15db291ffd4d1b861fa9b8bcd3f65b9c/src/platform_io/manager.py#L655-L685" rel="noopener" target="_blank">入站管理器</a> 检查正在处理和已完成的投递，<a href="https://github.com/Mai-with-u/MaiBot/blob/efa9bdfd15db291ffd4d1b861fa9b8bcd3f65b9c/src/platform_io/dedupe.py#L81-L116" rel="noopener" target="_blank">去重器</a> 记录有效期。收到两句一样的话，怎样区分重发和新问题？</li>
+</ul>
+<h2>在本机复现</h2>
+<p>在一个新的练习目录里放入 <a href="open-source/check.py">check.py</a>，在该目录打开终端。任选一组命令。用 <a href="https://www.python.org/downloads/" rel="noopener" target="_blank">Python 3.12 或更高版本</a>，无需安装第三方库。下载只取表中对应仓库的一份固定版本源码，校验后保存在当前目录。先用编辑器读这份文件，再运行下一条命令。</p>
+<p><strong>Windows PowerShell</strong></p>
+<pre><code class="language-powershell">py --version
+py -I check.py astrbot --fetch
+py -I check.py astrbot
+</code></pre>
+<p><strong>macOS 终端</strong></p>
+<pre><code class="language-sh">python3 --version
+python3 -I check.py astrbot --fetch
+python3 -I check.py astrbot
+</code></pre>
+<p>如果选 MaiBot，把命令中的 <code>astrbot</code> 换为 <code>maibot</code>。Windows 已安装 Python 但找不到 <code>py</code> 的同学，可以先用 <code>python --version</code> 确认版本，再把 <code>py</code> 换成 <code>python</code>。命令里的 <code>-I</code> 是大写字母 i。</p>
+<ul>
+<li><strong>AstrBot</strong> 打开 <code>request_flags.py</code>，找出默认配置。需求是“客户端没填时，模型默认一次给出完整回答。客户端明确要逐段输出时，保持原请求”。写下五种输入里你预计会改变的那几项。只改一个布尔值，再运行去掉 <code>--fetch</code> 的检查命令。</li>
+<li><strong>MaiBot</strong> 打开 <code>dedupe.py</code>，查找 <code>MessageDeduplicator</code>。测试用虚拟时钟把同一编号先后送到第 0、1、60、61、300 秒。<code>True</code> 表示当前可当作新投递，<code>False</code> 表示已见过。把默认保留时长缩短到 60 秒，仍用带一位小数的秒数。先预测第 60、61 秒的区别，再运行去掉 <code>--fetch</code> 的检查命令。</li>
+</ul>
+<p>看到“原版”和“修改版”各自打印“行为检查通过”后，比较两次输出。向同学指出一处改变和一处保持不变的结果。撤销刚改的那一行，复测应回到“原版”。</p>
+<h2>遇到问题时</h2>
+<ul>
+<li>已有同名文件时，下载命令会停下。把原有文件留在原处，另建空目录只复制 <code>check.py</code>。</li>
+<li>下载失败但能打开 GitHub 时，从上方“开关解析器”或“去重器”进入文件，在页面选择 <strong>Download raw file</strong>，把对应的 <code>.py</code> 源文件放到练习目录，直接执行不带 <code>--fetch</code> 的命令。</li>
+<li>检查程序只加载原文件或这次约定的一行改动，允许 Windows 和 macOS 不同的换行。内容不符时检查是否复制了整张网页、改了缩进或让编辑器自动格式化文件。保留校验，重新取得指定版本。</li>
+<li>没有 Python 或网络时，两人轮流扮演程序与测试者。AstrBot 的规则是先看 <code>flags.enable_streaming</code>，再看顶层同名字段，只接受布尔值，两处都缺有效值才看默认值。试演“两个字段都没有”“内层真、外层假”“内层是字符串、外层真”。MaiBot 的规则是初次接受时记下到期秒，重复到达不会延期，恰好到期按新消息处理。将默认时长从 300 秒改成 60 秒，在纸上填写五个时间点的结果。提交时标注“纸面推演”。</li>
+</ul>
+<p>只提交自己的改动说明、观察到的输出和固定版本链接。两份源码分别按上表的上游许可证管理，练习时保存在课程项目之外。</p>
+<footer><a href="open-source/README.md">查看 Markdown 原文</a><a href="#p12">下一页　Git 速查</a></footer></article>
+<article id="p12"><h1>把能运行的作品留在 Git 里</h1>
+<p>上课时只改 <code>my-chat</code>。旁边的 <code>student</code> 是教材。用新终端进入作品目录，保留正在跑网页的那个终端。每次只执行一组，报错先停。差异或日志占满窗口时按 <code>q</code> 返回。</p>
+<h2>第一课，保存两页真的能互发的版本</h2>
+<p><strong>看位置。</strong> 用 <code>git rev-parse --show-toplevel</code> 查看 Git 眼里的项目根目录。</p>
+<ul>
+<li>正好是自己的 <code>my-chat</code>，说明已经有仓库。克隆起步的同学直接继续，<code>git remote -v</code> 里应有 <code>course</code>。</li>
+<li>显示 <code>not a git repository</code> 且刚从 <code>start</code> 复制到新目录，才在这里运行 <code>git init -b main</code>。再查一次根目录。</li>
+<li>指到了上级目录、别人的项目或 <code>student</code>，先停。把<strong>自己的源码</strong>复制到用户目录下另一个干净的位置，避开已存在的仓库。重新核对，保留原目录。不要在父目录里暂存，也不要删除任何 <code>.git</code>。</li>
+<li>原来有提交但突然查不到，先用文件管理器显示隐藏项，找回含 <code>.git</code> 的原目录。若只有已交付的源码 ZIP，解压到新目录重新建仓并注明起点。旧提交号要从原仓库、备份或自己的远端找回。</li>
+</ul>
+<p><strong>看署名。</strong> 运行 <code>git config user.name</code> 和 <code>git config user.email</code>。没有输出，或不希望在提交中留下个人资料，可以按课堂代号改以下示例。<code>--local</code> 只影响当前仓库。提交历史会保留当时的作者信息。</p>
+<pre><code class="language-sh">git config --local user.name "Blue-07"
+git config --local user.email "blue-07@example.invalid"
+</code></pre>
+<p><strong>看文件。</strong> 先把 README 改成自己的启动说明，确认两页互发成功。下面第二条若列出了文件，先核对它们是谁暂存的。</p>
+<pre><code class="language-sh">git status --short
+git diff --cached --name-only
+</code></pre>
+<p>确认没有别的暂存内容。下面按首课起点的文件名举例，每个都应存在。已有项目只列出自己打算保存的文件。缺文件就先补齐或改路径。</p>
+<pre><code class="language-sh">git add -- .gitignore README.md start.mjs public/index.html
+</code></pre>
+<p>看目录和逐行差异。克隆起步时，未修改的文件不会出现。看到真实入场码、密钥、个人资料、无关文件或依赖目录就先处理。</p>
+<pre><code class="language-sh">git diff --cached --stat
+git diff --cached
+</code></pre>
+<p>确认暂存的是这次想留下的内容，再单独提交。</p>
+<pre><code class="language-sh">git commit -m "让同一浏览器的两个页面互发文字"
+</code></pre>
+<p>核对最新提交确实是你写的。第一行前面的短编号是下节课的起点。若提示 <code>nothing to commit</code>，先确认编辑器已保存、文件路径正确，别用空提交凑数。</p>
+<pre><code class="language-sh">git log -1 --oneline
+git status --short
+</code></pre>
+<p>没有 Git 时保留作品目录，另存一份只含所需源码的 <code>my-chat-01.zip</code>，记下启动方法和验证结果。下次有 Git 时先在原作补做这一节，再开始新功能。</p>
+<h2>第二课，看懂文件状态再恢复</h2>
+<p><code>git status --short</code> 左列表示准备提交的内容，右列表示工作目录里还没暂存的改动。空格也占一列。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>显示</th>
+<th>含义</th>
+<th>从哪里看内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>??</code></td>
+<td>新文件，还没跟踪</td>
+<td>用编辑器打开。暂存后再看差异</td>
+</tr>
+<tr>
+<td><code> M</code></td>
+<td>改过，没暂存</td>
+<td><code>git diff</code></td>
+</tr>
+<tr>
+<td><code>M </code> 或 <code>A </code></td>
+<td>修改或新增已经暂存</td>
+<td><code>git diff --cached</code></td>
+</tr>
+<tr>
+<td><code>MM</code></td>
+<td>暂存后又改了</td>
+<td>两份差异都看。提交只会取左列</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>只想取消暂存且已有提交，用 <code>git restore --staged -- public/message.mjs</code>。换成自己核对过的路径，文件内容保留。第一次提交之前误加了新文件，先比对文件未再修改，再用 <code>git rm --cached -- 文件名</code> 只从暂存区移出。</li>
+<li>只想撤销老师刚让你改坏的那一行，先看 <code>git diff -- public/message.mjs</code>。若还有别的改动，手动改回那一行。整份文件都能放弃且只在右列有 <code>M</code>，才用第二课的恢复命令。</li>
+<li>误改已经提交，先查 <code>git show --stat HEAD</code>。在干净的个人练习仓库，确认上次只提交了这处错误，才用 <code>git revert --no-edit HEAD</code> 新建一个反向提交。混有别人的修改就一起核对并手动修复。</li>
+</ul>
+<h2>选做，按课领取练习</h2>
+<p>用 <code>git clone --origin course</code> 取过完整起点的同学，在作品根目录执行下列只读命令。<code>lesson-01</code> 是最初的空白网页。其后每一版只增加当课的 <code>exercises/课次</code>，可先看同伴说的那一版多了什么。</p>
+<pre><code class="language-sh">git tag --list "lesson-*"
+git diff --name-status lesson-01 lesson-02
+git show lesson-02:exercises/02/README.md
+</code></pre>
+<p><strong>只领当课的两个文件。</strong> 先确认旁边没有同名 ZIP，再执行下例。解压到新的空目录，检查其中的 <code>exercises/02</code>，按需复制到作品同名位置。已经做过的练习不要覆盖。第三至第五课把命令中三处 <code>02</code> 换成对应课次。</p>
+<pre><code class="language-sh">git archive --format=zip --output=../practice-02.zip lesson-02 exercises/02
+</code></pre>
+<p>用学生包起步、从 GitHub 模板创建过新仓库、或看不到标签时，直接在 <code>student/exercises</code> 取同一份。只想试一道题，可以在作品旁边的副本里改 <code>check.mjs</code>。复制进作品时，新练习会显示为 <code>??</code>。想把它留在历史里，完成后按课次单独暂存、检查和提交。回到自己的作品再用两页验证。无需切换分支或替换网页。</p>
+<h2>每次下课前</h2>
+<p>第三课保存已互通的网页和断线验证，第四课保存自己的模拟角色和启动说明。重复“看状态、点名暂存、读差异、提交、记编号”。<code>git log -5 --oneline</code> 能找到这几次变化。第五课按<a href="#p10">交换与交付</a>打自己的版本标签，先在干净目录复验，再发给搭档。</p>
+<footer><a href="guides/git.md">查看 Markdown 原文</a><a href="#p0">返回首页</a></footer></article></main>
+<script>
+const menu = document.querySelector('aside'), openMenu = document.querySelector('.head');
+function navigate() {
+  const page = document.getElementById(location.hash.slice(1));
+  const id = page?.matches('article') ? page.id : 'p0';
+  for (const page of document.querySelectorAll('article')) page.hidden = page.id !== id;
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === '#'+id) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  menu.classList.remove('open');
+  openMenu.setAttribute('aria-expanded', 'false');
+  menu.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+  document.title = document.getElementById(id).querySelector('h1').textContent + ' · 星桥';
+  window.scrollTo(0, 0);
+}
+openMenu.onclick = () => openMenu.setAttribute('aria-expanded', String(menu.classList.toggle('open')));
+menu.querySelector('nav').onclick = e => { if (e.target.hash === location.hash) navigate(); };
+for (const box of document.querySelectorAll('pre')) {
+  const button = document.createElement('button');
+  button.className = 'copy'; button.textContent = '复制';
+  button.onclick = async () => {
+    const code = box.querySelector('code');
+    try {
+      await navigator.clipboard.writeText(code.textContent.trimEnd());
+      button.textContent = '已复制';
+    } catch {
+      const range = document.createRange(); range.selectNodeContents(code);
+      const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+      button.textContent = '已选中，请复制';
+    }
+    setTimeout(() => button.textContent='复制',1800);
+  };
+  box.prepend(button);
+}
+window.onhashchange = navigate;
+navigate();
+</script>
+</body>
+</html>

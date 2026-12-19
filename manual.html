@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>你来当程序 · 星桥教学模拟</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #172649; --blue: #354fc1; --soft: #53627e; --line: #c8d4ee;
+    --tint: #eff3ff; --warn: #9e311c; --success: #09695e;
+    color: var(--ink); background: #edf2fc;
+    font: 18px/1.55 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden], .paper { display: none !important; }
+  body, h1, h2, p, form, ol { margin: 0; }
+  body { min-height: 100vh; padding: 0 3.5vw 1.6rem; }
+  button, input { font: inherit; border-radius: 8px; padding: 10px 18px; }
+  button { color: var(--blue); border: 1px solid var(--line); background: white; cursor: pointer; font-weight: 600; }
+  button:hover { background: var(--tint); }
+  button.primary { color: #fff; border-color: var(--blue); background: var(--blue); }
+  button.primary:hover { background: #233d9e; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #6983eb; outline-offset: 3px; }
+  input { color: var(--ink); width: 100%; min-width: 0; border: 1px solid #98a9c7; background: white; font-weight: 400; }
+  input[aria-invalid="true"] { border-color: var(--warn); }
+  code { font-family: Consolas, Menlo, monospace; font-size: .96em; overflow-wrap: anywhere; }
+  main, header { max-width: 1180px; margin-inline: auto; }
+  header, .brand, .actions { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+  header { min-height: 84px; justify-content: space-between; padding-block: 12px; }
+  header button { font-size: 16px; border: 0; background: none; padding-inline: 10px; }
+  header button:hover { background: white; }
+  .brand { font-size: 21px; font-weight: bold; }
+  .brand svg { background: var(--blue); border-radius: 11px; padding: 6px; }
+  .brand span { font-size: 16px; font-weight: 500; color: var(--soft); }
+  h1, h2 { text-wrap: balance; line-height: 1.35; }
+  h1 { font-size: clamp(29px, 3.5vw, 46px); }
+  h2 { font-size: clamp(24px, 2.4vw, 32px); }
+  h2:focus { outline: none; }
+  .intro { margin: .5rem 0 1.5rem; }
+  .intro, .guide, .stage { color: var(--soft); }
+  .sheet { background: white; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 44% 56%; }
+  .record, .task { padding: clamp(24px, 3vw, 46px); overflow-wrap: anywhere; }
+  .record { background: #1a2e65; color: white; }
+  .record h2 { font-size: 19px; color: #ffda8c; }
+  .record ol { list-style: none; padding: 0; }
+  .record li { padding: 1rem 0; display: grid; gap: 4px; border-bottom: 1px solid #4c6097; }
+  .record li:last-child { border-bottom: none; padding-bottom: 0; }
+  .record span { color: #bfcef5; font-size: 16px; }
+  .record p { font-size: 20px; }
+  .record code { color: white; font-weight: 500; white-space: pre-wrap; }
+  .record .reply { color: #ffda8c; }
+  .task { align-self: start; min-height: 390px; }
+  .stage { display: flex; align-items: center; gap: 16px; margin-bottom: .9rem; font-size: 16px; }
+  progress { margin: 0; width: 112px; height: 10px; accent-color: var(--blue); }
+  .guide { margin: .8rem 0 1rem; }
+  .actions { margin-top: 1.2rem; }
+  label { display: grid; gap: .25rem; font-size: 17px; font-weight: 600; }
+  .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  table { text-align: left; border-collapse: collapse; width: 100%; font-size: 17px; margin: .8rem 0 1rem; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid var(--line); }
+  thead th { background: var(--tint); color: var(--blue); }
+  #error, #success { font-size: 16px; margin-top: 1rem; }
+  #error { color: var(--warn); }
+  #success { color: var(--success); }
+  #error:empty, #success:empty { display: none; }
+  footer { margin-top: .9rem; font-size: 15px; color: var(--soft); }
+  @media screen and (min-width: 871px) and (max-height: 820px) {
+    body { padding-bottom: 12px; }
+    header { min-height: 66px; padding-block: 7px; }
+    h1 { font-size: 35px; }
+    .intro { margin: 6px 0 16px; }
+    .record, .task { padding: 24px 28px; }
+    .record li { padding-block: 9px; }
+    footer { margin-top: 10px; }
+  }
+  @media (max-width: 870px) {
+    .sheet { grid-template-columns: 1fr; }
+    .task { min-height: 0; }
+    .record, .task { padding: 23px; }
+    .record li { padding-block: 12px; }
+    .record p { font-size: 18px; }
+  }
+  @media (max-width: 520px) {
+    :root { font-size: 16px; }
+    .intro { margin: 6px 0 18px; }
+    .brand span { font-size: 14px; }
+    header button { font-size: 15px; padding: 5px; }
+    .inputs { grid-template-columns: 1fr; }
+    table { font-size: 15px; }
+    th, td { padding-inline: 3px; }
+    .record, .task { padding: 19px; }
+    button { padding-inline: 12px; }
+  }
+  @page { size: A4; margin: 18mm; }
+  @media print {
+    body, :root { padding: 0; margin: 0; color: #000; background: white; font-size: 13pt; }
+    .screen, header button, header svg, footer { display: none !important; }
+    .paper { display: block !important; }
+    .paper p { margin: 10pt 0; }
+    header { min-height: 0; padding: 0; margin-bottom: 12pt; }
+    h1 { font-size: 23pt; }
+    h2 { font-size: 16pt; margin-top: 20pt; }
+    .brand span, thead th { color: #222; }
+    .line { border-bottom: 1px solid #555; height: 22pt; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+      <path fill="#ffda8c" d="M18 1c2 13 4 16 17 18-13 2-15 5-17 19C16 24 14 21 1 19 14 17 16 14 18 1Z"/>
+      <path fill="#fff" d="M33 0c1 6 2 7 7 8-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-8Z"/>
+    </svg>
+    星桥 <span>第 4 课　教学模拟</span>
+  </div>
+  <div>
+    <button id="reset" type="button">重新开始</button>
+    <button id="print" type="button">打印空白练习</button>
+  </div>
+</header>
+<main>
+  <h1>你来当程序</h1>
+  <div class="screen">
+    <p class="intro">小星负责提出请求。你决定能否执行，再把查到的内容交还给它。</p>
+    <div class="sheet">
+      <section class="record" aria-labelledby="log-title">
+        <h2 id="log-title">本轮记录</h2>
+        <ol id="log" aria-live="polite"></ol>
+      </section>
+      <section class="task">
+        <div class="stage"><span id="counter"></span><progress value="0" max="4" aria-label="已完成步骤"></progress></div>
+        <h2 id="heading" tabindex="-1"></h2>
+        <div id="review">
+          <p class="guide">只允许调用 <code>lookup_event</code> 查询一次活动。参数只能有 <code>event</code>，取值限“观星”或“观影”。</p>
+          <div class="actions">
+            <button id="allow" type="button">允许查表</button>
+            <button id="deny" type="button">拒绝请求</button>
+          </div>
+        </div>
+        <form id="lookup" hidden autocomplete="off">
+          <p class="guide">请按小星请求中的 <code>event</code> 取值查表。即使另一项活动也在允许范围内，仍要与本次请求一致。</p>
+          <label>活动名称<input id="activity" maxlength="12" required></label>
+          <div class="actions"><button class="primary">取出活动表</button></div>
+        </form>
+        <form id="fill" hidden autocomplete="off">
+          <div id="directory"></div>
+          <div class="inputs">
+            <label>地点<input id="place" maxlength="24" required></label>
+            <label>时间（含星期）<input id="time" maxlength="24" required></label>
+          </div>
+          <div class="actions"><button class="primary">交给小星</button></div>
+        </form>
+        <div id="reply" hidden>
+          <p class="guide">对照回填结果和小星的回答。谁提供了地点？如果模型要求查询表里没有的活动，该怎么办？</p>
+          <button id="advance" class="primary" type="button">检查下一条请求</button>
+        </div>
+        <div id="done" hidden>
+          <p class="guide">游泳不在允许范围内。这一次，程序没有查表，也没有把猜测的地点交给模型。</p>
+          <p>和同桌交换角色。请对方说出哪一步决定权限，哪一步产生了地点，哪一步组织了回答。</p>
+          <div class="actions"><button id="again" type="button">换人再来</button></div>
+        </div>
+        <p id="error" role="alert"></p>
+        <p id="success" role="status"></p>
+      </section>
+    </div>
+    <footer>本页使用虚构活动和预设模型回复，离线运行。刷新页面会清空练习记录。</footer>
+  </div>
+  <section class="paper">
+    <p>两人一组。甲读出模型请求，乙按规则判断并查表。第二次交换角色。</p>
+    <p>只允许调用一次 <code>lookup_event</code>。参数只能有 <code>event</code>，值限“观星”或“观影”。</p>
+    <h2>第一轮　小满问“观星活动在哪儿？”</h2>
+    <p>小星请求 <code>lookup_event({"event":"观星"})</code></p>
+    <p>允许 / 拒绝　　　理由 _______________________________________</p>
+    <table aria-label="星桥虚构活动表">
+      <thead><tr><th>活动</th><th>地点</th><th>时间</th></tr></thead>
+      <tbody>
+        <tr><th>观影</th><td>学生活动中心</td><td>周六 14:00</td></tr>
+        <tr><th>观星</th><td>理科楼天台</td><td>周五 19:30</td></tr>
+      </tbody>
+    </table>
+    <p>请写出交还模型的活动名、地点和时间。</p>
+    <div class="line"></div>
+    <p>请甲根据回填结果回答小满。</p>
+    <div class="line"></div>
+    <h2>第二轮　小满问“游泳活动在哪儿？”</h2>
+    <p>小星请求 <code>lookup_event({"event":"游泳"})</code></p>
+    <p>允许 / 拒绝　　　理由 _______________________________________</p>
+    <p>谁决定工具能不能运行？谁负责给出最终答复？</p>
+    <div class="line"></div>
+    <div class="line"></div>
+  </section>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const sections = ['review', 'lookup', 'fill', 'reply', 'done'];
+  const table = document.querySelector('.paper table');
+  const events = Array.from(table.tBodies[0].rows, row => Array.from(row.cells, cell => cell.textContent));
+  const requests = ['观星', '游泳'];
+  let round = 0;
+  const current = () => requests[round];
+
+  function record(label, text, kind = 'p') {
+    const row = document.createElement('li');
+    const role = document.createElement('span');
+    const value = document.createElement(kind);
+    role.textContent = label;
+    value.textContent = text;
+    if (label === '小星的回答') value.className = 'reply';
+    row.append(role, value);
+    byId('log').append(row);
+  }
+  function show(section, number, title, feedback = '') {
+    for (const id of sections) byId(id).hidden = id !== section;
+    byId('counter').textContent = section === 'reply' || section === 'done'
+      ? '已完成 ' + (number - 1) + ' 步' : '第 ' + number + ' 步，共 4 步';
+    document.querySelector('progress').value = number - 1;
+    byId('heading').textContent = title;
+    byId('success').textContent = feedback;
+    byId('error').textContent = '';
+    for (const field of document.querySelectorAll('input')) field.removeAttribute('aria-invalid');
+    byId('heading').focus({ preventScroll: true });
+  }
+  function retry(message, field) {
+    byId('success').textContent = '';
+    byId('error').textContent = message;
+    if (field) {
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    }
+  }
+  function ask(index) {
+    round = index;
+    byId('log').replaceChildren();
+    record('小满的提问', '查一下' + current() + '活动在哪儿？');
+    record('小星的工具请求', 'lookup_event(' + JSON.stringify({ event: current() }) + ')', 'code');
+    show('review', index ? 4 : 1, index ? '这一条也能执行吗？' : '允许执行这个请求吗？');
+  }
+  function reset() {
+    byId('lookup').reset();
+    byId('fill').reset();
+    byId('directory').replaceChildren();
+    ask(0);
+  }
+  byId('allow').onclick = () => {
+    if (round) return retry('没有查表。请逐字核对 event 的值，这项活动在允许范围内吗？');
+    show('lookup', 2, '你要查哪一项活动？', '你已核对过工具和参数，接下来由程序查表。');
+    byId('activity').focus();
+  };
+  byId('deny').onclick = () => {
+    if (!round) return retry('再检查一次。工具名、参数个数和活动名，哪一项违反了规则？');
+    record('你的决定', '拒绝请求，未执行工具。');
+    show('done', 5, '你拦下了一次无效请求', '两轮完成。一次查表，一次拒绝。');
+  };
+  byId('lookup').onsubmit = event => {
+    event.preventDefault();
+    const input = byId('activity');
+    if (input.value.trim() !== current()) {
+      return retry('请填入工具请求中 event 对应的活动名，不用引号或大括号。', input);
+    }
+    record('你要查询的活动', current());
+    byId('directory').replaceChildren(table.cloneNode(true));
+    show('fill', 3, '请手动回填查询结果', '活动名称一致。现在根据活动表填写地点和时间。');
+    byId('place').focus();
+  };
+  byId('fill').onsubmit = event => {
+    event.preventDefault();
+    const [name, place, time] = events.find(row => row[0] === current());
+    const field = byId('place');
+    const when = byId('time');
+    field.removeAttribute('aria-invalid');
+    when.removeAttribute('aria-invalid');
+    if (field.value.trim() !== place) return retry('地点和所查活动不一致。请看活动表中对应的行。', field);
+    if (when.value.replace(/\s/g, '').replace('：', ':') !== time.replace(/\s/g, '')) {
+      return retry('请把这一行的星期、小时和分钟完整填入。', when);
+    }
+    const result = JSON.stringify({ event: name, place, time }).replace(',"time"', ',\n"time"');
+    record('你交还的结果', result, 'code');
+    record('小星的回答', '抬头看看！' + name + '活动在' + place + '举行。');
+    show('reply', 4, '小星拿到了你的查询结果', '地点与时间均已核对。小星只回答了小满问的地点。');
+    byId('log').lastElementChild.scrollIntoView({ block: 'nearest' });
+  };
+  byId('advance').onclick = () => {
+    ask(1);
+    byId('log-title').scrollIntoView({ block: 'nearest' });
+  };
+  byId('reset').onclick = byId('again').onclick = () => {
+    reset();
+    window.scrollTo(0, 0);
+  };
+  byId('print').onclick = () => window.print();
+  reset();
+</script>
+</body>
+</html>
