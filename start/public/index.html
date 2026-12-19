@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的聊天室</title>
+<style>
+  body { max-width: 40rem; margin: 10vh auto; padding: 1rem; color: #172649; font: 18px/1.6 sans-serif; }
+  form { display: flex; gap: 12px; }
+  input, button { border: 1px solid #b6bfce; border-radius: 8px; font: inherit; padding: 8px 14px; }
+  input { min-width: 0; flex: 1; }
+  button { background: #354fc1; color: white; }
+</style>
+<h1>我的聊天室</h1>
+<p id="hint">页面已打开。现在让发送按钮工作起来。</p>
+<section id="feed" role="log" aria-label="聊天记录"></section>
+<form id="composer">
+  <input id="text" aria-label="消息" placeholder="能看见吗？">
+  <button type="submit" id="send">发送</button>
+</form>
+<script>
+  // 在这里实现两个标签页之间的消息收发。
+</script>
+</html>
